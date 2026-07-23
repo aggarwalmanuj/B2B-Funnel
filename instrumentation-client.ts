@@ -5,7 +5,7 @@ import posthog from "posthog-js";
 import { captureFirstTouchAttribution } from "@/lib/attribution";
 import { getConsent, onConsentChange } from "@/lib/consent";
 
-// Attribution is captured unconditionally — it must work even when PostHog
+// Attribution is captured unconditionally, it must work even when PostHog
 // is off. (captureFirstTouchAttribution is idempotent and try/catch'd.)
 captureFirstTouchAttribution();
 
@@ -22,14 +22,14 @@ function startPostHog(): void {
     return;
   }
   posthog.init(token, {
-    // Own-origin reverse proxy (next.config rewrites) — defeats ad blockers
+    // Own-origin reverse proxy (next.config rewrites), defeats ad blockers
     // that drop *.posthog.com by hostname.
     api_host: "/ingest",
-    // Dashboard host for toolbar/"Open in PostHog" links only — never the proxy.
+    // Dashboard host for toolbar/"Open in PostHog" links only, never the proxy.
     ui_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.posthog.com",
     defaults: "2026-01-30",
     // The dated defaults use history_change, which can miss the very first
-    // page load in some Next.js boot orderings — keep explicit pageviews on.
+    // page load in some Next.js boot orderings, keep explicit pageviews on.
     capture_pageview: true,
     persistence: "localStorage+cookie",
     debug: process.env.NODE_ENV !== "production",
@@ -49,7 +49,7 @@ function startPostHog(): void {
 }
 
 // GDPR: PostHog sets cookies/localStorage, so it only starts after explicit
-// consent — immediately for returning visitors who already accepted, or the
+// consent, immediately for returning visitors who already accepted, or the
 // moment the banner's Accept is pressed.
 if (typeof window !== "undefined") {
   if (getConsent() === "granted") {

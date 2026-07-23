@@ -1,13 +1,13 @@
 // JSON-LD structured data. This does not create backlinks, but it tells search
 // engines that AIMERGE, Manuj Aggarwal, and TetraNoodle are one connected entity
-// graph — so the few links the site does earn are attributed to a recognised
+// graph, so the few links the site does earn are attributed to a recognised
 // organisation rather than an anonymous URL. @id values are shared across the
 // graph so the nodes reference each other.
 // TODO(launch): set to the deployed B2B doorway origin.
 const SITE = "https://b2b.aimerge.live";
 
 // Same-entity profiles. Add the brand's public X / YouTube URLs here as they go
-// live — each one strengthens entity recognition.
+// live, each one strengthens entity recognition.
 const ORG_SAME_AS = [
   "https://www.aimerge.live",
   "https://tetranoodle.com",
@@ -66,7 +66,7 @@ const graph = {
       inLanguage: "en",
     },
     {
-      // Mirrors the visible "Essential Questions" accordion 1:1 — Google
+      // Mirrors the visible "Essential Questions" accordion 1:1, Google
       // penalizes FAQ markup that diverges from on-page content.
       "@type": "FAQPage",
       "@id": `${SITE}/#faq`,
@@ -100,7 +100,7 @@ const graph = {
           name: "Can one person accurately score the whole organization?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "No single respondent represents the complete organization. The result reflects the perspective and operating moment described by the person completing it. It is useful as a conversation starter, an executive hypothesis, a discovery input, or a route toward a bounded proof — not a complete organizational diagnosis.",
+            text: "No single respondent represents the complete organization. The result reflects the perspective and operating moment described by the person completing it. It is useful as a conversation starter, an executive hypothesis, a discovery input, or a route toward a bounded proof, not a complete organizational diagnosis.",
           },
         },
         {

@@ -191,7 +191,7 @@ export function ApplyModal() {
       return "A sentence or two is all we need.";
     if (step === 4 && !form.urgency) return "Please pick the one that's true right now.";
     if (step === 5 && form.triedSoFar.length === 0)
-      return "Please select at least one — even if it's just white-knuckling it.";
+      return "Please select at least one, even if it's just white-knuckling it.";
     return "";
   }, [step, form]);
 
@@ -236,7 +236,7 @@ export function ApplyModal() {
         return;
       }
       trackWhenReady("Lead", { content_name: "waitlist" });
-      // Standard Meta conversion event — fires the moment the success state
+      // Standard Meta conversion event, fires the moment the success state
       // ("You're on the list") is reached, i.e. only after the server confirms
       // the lead was saved. trackWhenReady (not raw fbq) so it survives the
       // async fbevents.js load and stays behind the same consent gate.
@@ -524,7 +524,7 @@ export function ApplyModal() {
                     </h2>
                   </legend>
                   <p className="mt-1 text-sm text-muted">
-                    Be honest — it helps us prioritise who we reach out to first.
+                    Be honest, it helps us prioritise who we reach out to first.
                   </p>
                   <div className="mt-5 grid gap-2.5" role="radiogroup" aria-label="Urgency">
                     {URGENCY_OPTIONS.map((option) => (

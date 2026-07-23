@@ -5,20 +5,20 @@ import { z } from "zod";
  * Kept so stale client bundles and old documents stay valid. */
 export const REVENUE_RANGES = [
   "Pre-revenue",
-  "$1k – $10k / month",
-  "$10k – $50k / month",
+  "$1k - $10k / month",
+  "$10k - $50k / month",
   "$50k+ / month",
 ] as const;
 
 export const BUDGET_OPTIONS = [
   "Under $2,500",
-  "$2,500 – $10,000",
+  "$2,500 - $10,000",
   "$10,000+",
   "I need to understand it first",
 ] as const;
 
 export const URGENCY_OPTIONS = [
-  "It's urgent — this is costing me right now",
+  "It's urgent, this is costing me right now",
   "Within this quarter",
   "Soon, but I'm still exploring",
   "Just curious for now",

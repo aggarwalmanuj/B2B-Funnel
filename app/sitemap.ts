@@ -7,7 +7,7 @@ const SITE_URL = "https://b2b.aimerge.live";
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
-  // Public marketing routes only — /admin and /api are intentionally excluded.
+  // Public marketing routes only, /admin and /api are intentionally excluded.
   return [
     {
       url: SITE_URL,

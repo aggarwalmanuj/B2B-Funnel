@@ -26,7 +26,7 @@ export type LeadAttribution = FirstTouch & {
 
 /**
  * Store the acquiring channel exactly once. The lead usually converts minutes
- * after landing, when the UTM query string is long gone — a return visit must
+ * after landing, when the UTM query string is long gone, a return visit must
  * not overwrite first touch.
  */
 export function captureFirstTouchAttribution(): void {
@@ -50,7 +50,7 @@ export function captureFirstTouchAttribution(): void {
     };
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(touch));
   } catch {
-    // localStorage unavailable (private mode, etc.) — never break the page.
+    // localStorage unavailable (private mode, etc.), never break the page.
   }
 }
 
@@ -76,12 +76,12 @@ export function getStoredFirstTouch(): FirstTouch {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) return JSON.parse(raw) as FirstTouch;
   } catch {
-    // ignore — corrupt/unavailable storage must never break the page.
+    // ignore, corrupt/unavailable storage must never break the page.
   }
   return {};
 }
 
-/** Attached to every waitlist POST — partial and complete. */
+/** Attached to every waitlist POST, partial and complete. */
 export function getLeadAttribution(): LeadAttribution {
   return { ...getStoredFirstTouch(), ...getPostHogIds() };
 }

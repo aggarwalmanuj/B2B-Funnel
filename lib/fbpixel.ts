@@ -68,7 +68,7 @@ export const ROUTE_EVENT_MAP: Record<string, string> = {
   "/accessibility": "Accessibility",
 };
 
-/** Normalize before lookup — un-normalized paths ("/privacy/") silently miss. */
+/** Normalize before lookup, un-normalized paths ("/privacy/") silently miss. */
 export function routeEventName(pathname: string): string | undefined {
   let path = pathname.trim();
   if (path.length > 1 && path.endsWith("/")) path = path.replace(/\/+$/, "");

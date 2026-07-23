@@ -72,7 +72,7 @@
     0 0 44px rgb(var(--glow) / .045);
   /* The premium-shadow recipe: a very wide, low-alpha dark drop carrying the
      elevation, plus a broad cyan term standing in for bounced light. Wide and
-     faint beats tight and dark — a short blur radius reads as a hard edge no
+     faint beats tight and dark, a short blur radius reads as a hard edge no
      matter how low its alpha. */
   --elev-3: 0 20px 80px rgba(var(--shadow-ink), .28),
     0 0 60px rgb(var(--glow) / .05);
@@ -99,7 +99,7 @@
   --signal: #2a8f9e;
   --glow: 72 185 198;
   --shadow-ink: 15, 44, 59;
-  /* White hairlines and specular highlights vanish on the light ground —
+  /* White hairlines and specular highlights vanish on the light ground, 
      invert both to ink so glass still reads as glass. */
   --border-soft: rgba(15, 44, 59, 0.1);
   --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, .5);
@@ -189,7 +189,7 @@ select {
   letter-spacing: -0.015em;
   color: var(--ink);
   /* The spotlight catching the type itself. Well below the threshold of
-     "glowing text" — it only stops the headline reading as flat ink sitting
+     "glowing text", it only stops the headline reading as flat ink sitting
      on top of a lit background. */
   text-shadow: 0 0 35px rgb(var(--glow) / .05);
   text-wrap: balance;
@@ -284,7 +284,7 @@ select {
 /* Featured: the teal accent pill. Used sparingly. Rests with a whisper of
    glow so the lift on hover is a change in degree, not an effect switching on. */
 /* Featured: the teal accent pill, lit from behind rather than outlined. The
-   button's own fill is NOT brightened — the bloom does the work.
+   button's own fill is NOT brightened, the bloom does the work.
 
    Implemented as stacked box-shadows rather than a blurred ::before behind the
    button, because the hover lift uses `transform`, and transform makes the
@@ -294,13 +294,13 @@ select {
    hovered. Shadows are always drawn outside the border box, so they cannot.
 
    What separates this from a "glowing border" is the geometry: no spread, and
-   blur radii 3–6× the button's height, so the falloff is a diffuse bloom with
+   blur radii 3-6× the button's height, so the falloff is a diffuse bloom with
    no traceable edge. A tight blur here would read as neon. */
 .btn-signal {
   background: var(--signal);
   color: var(--background);
   border: 1px solid var(--signal);
-  /* The brightest point on the page, but only just — the eye needs a leader,
+  /* The brightest point on the page, but only just, the eye needs a leader,
      not a lamp. Three stops: a warm near field, a mid spread, a wide outer
      spill. Bright at the core and falling off fast is what reads as light;
      the same energy spread evenly reads as haze. */
@@ -315,7 +315,7 @@ select {
   border-color: color-mix(in srgb, var(--signal) 75%, white);
   transform: translateY(-2px);
   /* +20% on each stop. Hover raises the ambient level; it does not switch a
-     new effect on — the difference should be felt, not watched. */
+     new effect on, the difference should be felt, not watched. */
   box-shadow:
     0 0 50px rgb(var(--glow) / .17),
     0 10px 36px rgb(var(--glow) / .09),
@@ -383,8 +383,8 @@ select {
       no terminating edge to catch the eye. Soft stops do this more cheaply
       than filter: blur() on a full-page element, which would cost a
       composite layer the size of the document.
-   3. Peak opacity stays in the 2–8% band. If a glow announces itself, it is
-      too strong — the target is a page that feels deeper without the visitor
+   3. Peak opacity stays in the 2-8% band. If a glow announces itself, it is
+      too strong, the target is a page that feels deeper without the visitor
       being able to say why.
 --------------------------------------------------------------------------- */
 
@@ -429,13 +429,13 @@ select {
 
 /* The signature spotlight: one large soft orb centred behind the hero, washing
    down across the headline, the paragraph and the top of the video. Deliberately
-   a single flat-tinted circle at a very large blur — no gradient stops to band,
+   a single flat-tinted circle at a very large blur, no gradient stops to band,
    no edge to catch, and cheap enough to leave static. */
 .spotlight-hero {
   position: absolute;
   left: 50%;
   /* Pulled down from -14rem so the orb's centre lands on the headline rather
-     than above it — previously the brightest part of the spotlight sat off the
+     than above it, previously the brightest part of the spotlight sat off the
      top of the section and only its upper falloff reached the type. */
   top: -8rem;
   height: 860px;
@@ -449,7 +449,7 @@ select {
 }
 
 /* Very large blur radii are the most expensive thing on this page to raster.
-   Phones get a smaller source and a tighter radius — visually equivalent at
+   Phones get a smaller source and a tighter radius, visually equivalent at
    that viewport width, materially cheaper on a mobile GPU. */
 @media (max-width: 640px) {
   .spotlight-hero {
@@ -464,7 +464,7 @@ select {
 /* Viewport-anchored lighting. Fixed, so both layers stay registered to the
    screen rather than the document: the vignette always hugs the screen edge,
    and the top-right key light stays behind the sticky header CTA at every
-   scroll position. The light is listed FIRST so it paints above the vignette —
+   scroll position. The light is listed FIRST so it paints above the vignette, 
    the corner it occupies is exactly where the vignette darkens hardest, and
    in the other order the vignette would cancel it out.
 
@@ -472,7 +472,7 @@ select {
    behind it, which is why it read as a glowing chip rather than as something
    being illuminated. This is the room light it was missing.
 
-   Vignette falloff starts at 55% — anything tighter reads as a lens effect. */
+   Vignette falloff starts at 55%, anything tighter reads as a lens effect. */
 .page-vignette {
   position: fixed;
   inset: 0;
@@ -494,7 +494,7 @@ select {
 }
 
 /* Non-hero media (screenshots, stills). Same depth language as the video
-   frame, without the key light behind it — those sit inside lit sections and
+   frame, without the key light behind it, those sit inside lit sections and
    would compete with the CTA if they carried their own source. */
 .media-frame {
   border: 1px solid var(--border-soft);
@@ -506,14 +506,14 @@ select {
 
    It lives on a WRAPPER, never on the button itself. Two reasons:
    1. The button's hover lift uses `transform`, which makes it a stacking
-      context — a `z-index: -1` pseudo-element inside would flip to painting
+      context, a `z-index: -1` pseudo-element inside would flip to painting
       above the button's own background and wash its face.
    2. `isolation: isolate` keeps the light self-contained, so it can never sink
       behind an ancestor's background. That matters in the sticky header, which
       creates its own stacking context and paints a translucent fill that would
       otherwise swallow the glow.
    The wrapper has no background of its own, so a pseudo-element painting
-   "above" it is a no-op — the button still covers the centre and only the
+   "above" it is a no-op, the button still covers the centre and only the
    spill beyond its edges is visible. That is what makes it read as light
    behind an object rather than a ring drawn around one. */
 .cta-halo {
@@ -527,7 +527,7 @@ select {
   inset: 0;
   border-radius: 999px;
   /* Flat tint + heavy blur + scale, rather than a gradient with a small blur.
-     The blur radius is what removes every trace of the source's own shape —
+     The blur radius is what removes every trace of the source's own shape, 
      at 64px the pill silhouette is gone and only light remains. Scaling past
      the button is what makes it a source behind the object instead of an
      outline around it. */
@@ -547,7 +547,7 @@ select {
 
 /* The key light: a large, heavily blurred source sitting UNDER the hero video.
    Offset downward (55%) so the card appears to float above the light rather
-   than be wrapped by it. This one earns its filter: blur() — it is the only
+   than be wrapped by it. This one earns its filter: blur(), it is the only
    source close enough to content that gradient stops alone would band. */
 /* Key light behind the hero video: the card's own footprint, tinted, scaled
    past its edges and blurred until no shape survives. Matching the source to
@@ -559,11 +559,11 @@ select {
   background: rgb(var(--glow) / .055);
   filter: blur(140px);
   /* Nudged down as well as out, so the light clearly sits behind and below the
-     card — the cue that sells "elevated" rather than "outlined". */
+     card, the cue that sells "elevated" rather than "outlined". */
   transform: scale(1.22) translateY(4%);
   pointer-events: none;
   z-index: -1;
-  /* Rests below full strength so hover has somewhere to go — opacity clamps
+  /* Rests below full strength so hover has somewhere to go, opacity clamps
      at 1, so a resting value of 1 would make the hover a no-op. */
   opacity: 0.85;
   transition: opacity var(--dur-polish) var(--ease-polish);
@@ -621,7 +621,7 @@ select {
 
 /* Hero VSL frame: layered depth (soft ink drop + a low teal bloom) so the
    player reads as an object sitting above the page, not a hole cut into it. */
-/* The card carries elevation only — depth, plus the specular top edge. Its
+/* The card carries elevation only, depth, plus the specular top edge. Its
    light comes from .hero-glow sitting behind and below it, so the frame is
    never outlined in cyan. */
 .vsl-frame {

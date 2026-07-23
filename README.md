@@ -1,6 +1,6 @@
 # B2B-Funnel
 
-AI Merge — **Healthcare Operations Belief Score** landing page (free-score doorway).
+AI Merge, **Healthcare Operations Belief Score** landing page (free-score doorway).
 
 Built on Next.js 16 (App Router, Turbopack) with the "Marine" design system:
 deep-navy ground + a single teal accent, Fraunces display + Inter UI.
@@ -19,11 +19,11 @@ npm run start    # serve the production build
 
 ## Structure
 
-- `app/page.tsx` — the landing page (Blocks 01–14, per the Healthcare Operations landing-page spec).
-- `app/layout.tsx` — fonts, metadata, global providers.
-- `app/globals.css` — the Marine design tokens and component styles.
-- `components/` — VSL player, testimonial reel, header, footer, FAQ, CTA, etc.
-- `public/video/vsl-b2b-v1.mp4` — the hero VSL (captions burned in).
+- `app/page.tsx`, the landing page (Blocks 01-14, per the Healthcare Operations landing-page spec).
+- `app/layout.tsx`, fonts, metadata, global providers.
+- `app/globals.css`, the Marine design tokens and component styles.
+- `components/`, VSL player, testimonial reel, header, footer, FAQ, CTA, etc.
+- `public/video/vsl-b2b-v1.mp4`, the hero VSL (captions burned in).
 
 ## Notes
 

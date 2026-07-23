@@ -46,7 +46,7 @@ function getContainer(): Promise<Container> {
 /**
  * Deterministic doc id. Concurrent first-time saves both pass the existence
  * check; with the same id Cosmos rejects the second create (409) and the
- * caller merges into the winner. Hash, not raw email — Cosmos ids forbid
+ * caller merges into the winner. Hash, not raw email, Cosmos ids forbid
  * some characters emails allow.
  */
 export function emailToId(email: string): string {
@@ -114,7 +114,7 @@ export async function saveWaitlistEntry(
       return "created";
     } catch (err) {
       if ((err as { code?: number }).code !== 409) throw err;
-      // Lost a concurrent race — fall through and merge into the winner.
+      // Lost a concurrent race, fall through and merge into the winner.
     }
   }
 
@@ -148,7 +148,7 @@ export async function saveWaitlistEntry(
   return "updated";
 }
 
-/** First booking wins. A paying lead with no doc gets a minimal one — never dropped. */
+/** First booking wins. A paying lead with no doc gets a minimal one, never dropped. */
 export async function markPaidCallBooked(
   email: string,
   uris: { eventUri: string; inviteeUri: string },

@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Free Healthcare Operations Belief Score · AI Merge",
     description:
-      "See the operating assumption your organization keeps acting as though true — built from one business moment you describe. Free, personalized. Not an operational, financial, or compliance audit.",
+      "See the operating assumption your organization keeps acting as though true, built from one business moment you describe. Free, personalized. Not an operational, financial, or compliance audit.",
     type: "website",
     url: "/",
     siteName: "AI Merge",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Free Healthcare Operations Belief Score · AI Merge",
     description:
-      "See the operating assumption your organization keeps acting as though true — built from one business moment you describe. Free, personalized. Not an audit.",
+      "See the operating assumption your organization keeps acting as though true, built from one business moment you describe. Free, personalized. Not an audit.",
     images: ["/video/vsl-b2b-poster.jpg"],
   },
 };

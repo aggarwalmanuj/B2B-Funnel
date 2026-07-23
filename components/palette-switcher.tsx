@@ -45,7 +45,7 @@ export function PaletteSwitcher() {
     try {
       localStorage.setItem(PALETTE_STORAGE_KEY, id);
     } catch {
-      // private mode — palette just won't persist
+      // private mode, palette just won't persist
     }
   }, []);
 

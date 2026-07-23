@@ -2,7 +2,7 @@
 
 // Meta Pixel: consent-gated loader + route-level event tracker.
 // Rendered once in the root layout. The pixel sets cookies, so the script is
-// only injected after GDPR consent — immediately for returning visitors who
+// only injected after GDPR consent, immediately for returning visitors who
 // already accepted, or the moment the banner's Accept is pressed.
 
 import { Suspense, useEffect, useRef, useSyncExternalStore } from "react";
@@ -53,7 +53,7 @@ export function FacebookPixelTracker() {
 
     if (isFirstLoad.current) {
       isFirstLoad.current = false;
-      // The base snippet already fired PageView for the first load — only the
+      // The base snippet already fired PageView for the first load, only the
       // route's custom event is missing. fbevents.js may still be loading, so poll.
       if (!eventName) return;
       let attempts = 20;

@@ -1,7 +1,7 @@
 "use client";
 
 // Tiny module-level store so any CTA can open the single ApplyModal mounted
-// in the root layout — no context provider needed.
+// in the root layout, no context provider needed.
 
 import { useSyncExternalStore } from "react";
 

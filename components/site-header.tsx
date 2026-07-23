@@ -1,6 +1,6 @@
 "use client";
 
-// Sticky header that gains a border + blur once the page scrolls — signals
+// Sticky header that gains a border + blur once the page scrolls, signals
 // position in the document without a hard layout jump.
 
 import Image from "next/image";

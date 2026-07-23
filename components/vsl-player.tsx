@@ -2,7 +2,7 @@
 
 // Hero VSL. Playback model (mirrors the reference layout management sent):
 // 1. Attempt muted autoplay behind a "click to unmute" overlay. The doc's
-//    "no autoplay audio" rule is satisfied — sound only ever starts from a
+//    "no autoplay audio" rule is satisfied, sound only ever starts from a
 //    user gesture.
 // 2. First click unmutes, restarts from 0 (so no one joins mid-argument) and
 //    hands over to native controls (keyboard + screen-reader accessible).
@@ -21,7 +21,7 @@ const QUARTILES = [
 ] as const;
 
 /** Floating annotation chips around the player (desktop only), as in the
- *  reference hero. Copy stays factual — no manufactured claims. */
+ *  reference hero. Copy stays factual, no manufactured claims. */
 const CHIPS = [
   {
     text: "Built from one business moment",

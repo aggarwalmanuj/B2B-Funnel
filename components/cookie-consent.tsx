@@ -29,7 +29,7 @@ export function CookieConsent() {
       aria-label="Cookie consent"
       className="anim-dialog-in fixed inset-x-0 bottom-0 z-40 p-4 sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-xs sm:p-0"
     >
-      {/* Consent is required, not persuasive — it stays legible but sits back
+      {/* Consent is required, not persuasive, it stays legible but sits back
           so it never competes with the hero CTA for attention. */}
       <div className="rounded-2xl border border-(--border-soft) bg-bg/75 p-4 shadow-(--elev-1) backdrop-blur-lg">
         <h2 className="text-xs font-semibold">Cookies, briefly</h2>

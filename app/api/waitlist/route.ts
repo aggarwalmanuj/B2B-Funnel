@@ -57,7 +57,7 @@ export async function POST(req: Request) {
 
   try {
     await saveWaitlistEntry(submission);
-    // Duplicates get the same friendly 200 — never leak whether an email exists.
+    // Duplicates get the same friendly 200, never leak whether an email exists.
     return NextResponse.json({ ok: true }, { headers: NO_STORE });
   } catch (err) {
     if (submission.stage === "partial") {

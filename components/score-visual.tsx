@@ -2,7 +2,7 @@
 // label, and the four scored dimensions. A product named "Score" has to look
 // like a score wherever it is demonstrated (Block 07).
 //
-// Presentational only — values are passed in, never computed here.
+// Presentational only, values are passed in, never computed here.
 
 export type ScoreDimension = {
   label: string;
@@ -31,7 +31,7 @@ export function ScoreVisual({
         </div>
         <div className="min-w-0">
           <p className="text-eyebrow text-signal">{band}</p>
-          <p className="mt-2 text-sm text-faint">Overall score, 0&ndash;100</p>
+          <p className="mt-2 text-sm text-faint">Overall score, 0-100</p>
         </div>
       </div>
 

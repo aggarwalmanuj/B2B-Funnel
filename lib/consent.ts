@@ -22,7 +22,7 @@ export function setConsent(value: ConsentValue): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, value);
   } catch {
-    // localStorage unavailable (private mode, etc.) — consent still applies
+    // localStorage unavailable (private mode, etc.), consent still applies
     // for this page view via the event below.
   }
   try {

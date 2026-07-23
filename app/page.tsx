@@ -12,12 +12,12 @@ import { VslPlayer } from "@/components/vsl-player";
 import type { CtaLocation } from "@/lib/analytics";
 
 /* ==========================================================================
-   AI Merge — Healthcare Operations Belief Score doorway page.
+   AI Merge, Healthcare Operations Belief Score doorway page.
 
    Same design system as the ADHD reference (Marine navy + one teal accent,
    Fraunces display + Inter, ambient lighting, VSL player). Structure and copy
    follow the authoritative spec `HEALTHCARE-OPS-Landing-Page.md` block by block
-   (Blocks 01–14), cross-checked against the ICP matrix and the 99-Claude
+   (Blocks 01-14), cross-checked against the ICP matrix and the 99-Claude
    feedback B2B strategy. Block numbers appear only in comments, never on the
    page.
 
@@ -27,7 +27,7 @@ import type { CtaLocation } from "@/lib/analytics";
      Belief Map." One CTA everywhere.
    - A business belief is a possible operating assumption visible through
      repeated processes, decisions, escalation, ownership, incentives, and
-     system design — NOT a private thought or psychology. This framing repeats.
+     system design, NOT a private thought or psychology. This framing repeats.
    - The score is not an operational, financial, clinical, privacy, security,
      compliance, or legal audit. Not an AI-readiness certification.
    - One respondent = one informed perspective, a hypothesis to test.
@@ -36,7 +36,7 @@ import type { CtaLocation } from "@/lib/analytics";
      publication wording, proof) are kept as honest placeholders, not invented.
 ========================================================================== */
 
-/* Prior professional work behind AI Merge — pedigree, not endorsement (the
+/* Prior professional work behind AI Merge, pedigree, not endorsement (the
    disclaimer below the row states this). Verify approved monochrome assets. */
 const TRUST_LOGOS = [
   { src: "/logos/ibm.png", alt: "IBM" },
@@ -52,7 +52,7 @@ const HERO_CRED_CHIPS = [
   "Founder & CIO, TetraNoodle Technologies",
 ];
 
-/* Block 02: the fields a Belief Profile may show — stated as a spec, so the
+/* Block 02: the fields a Belief Profile may show, stated as a spec, so the
    free offer reads as a working diagnostic-style tool, not a brochure. */
 const PROFILE_FIELDS = [
   "the recurring business moment",
@@ -65,7 +65,7 @@ const PROFILE_FIELDS = [
 ];
 
 /* Block 03: the narrower question, with the four operating-assumption examples
-   the spec lists — kept verbatim in spirit so the objection is met on its own
+   the spec lists, kept verbatim in spirit so the objection is met on its own
    terms, not deflected. */
 const SKEPTIC_ASSUMPTIONS = [
   "If the information exists somewhere, the right employee should be able to find it.",
@@ -74,8 +74,8 @@ const SKEPTIC_ASSUMPTIONS = [
   "Referral growth depends mainly on the sales relationship.",
 ];
 
-/* Block 04: the one dominant operating moment — a familiar question becomes a
-   new manual research project — told as three stage cards, each with a lead
+/* Block 04: the one dominant operating moment, a familiar question becomes a
+   new manual research project, told as three stage cards, each with a lead
    line and supporting detail. Reads as a sequence, not a wall of one-liners. */
 const RECOGNITION_ACTS = [
   {
@@ -90,7 +90,7 @@ const RECOGNITION_ACTS = [
   },
   {
     label: "The Reconstruction",
-    lead: "Eventually, the organization produces an answer — and it looks like the process worked.",
+    lead: "Eventually, the organization produces an answer, and it looks like the process worked.",
     body: "But the reasoning, sources, and path stay with the people who rebuilt it. The next familiar question becomes a new investigation.",
   },
 ];
@@ -118,7 +118,7 @@ const ACCUMULATED_INTELLIGENCE = [
   "Staff expertise",
 ];
 
-/* Block 06: the Business Belief Map — the public mechanism. Five connected
+/* Block 06: the Business Belief Map, the public mechanism. Five connected
    stages (spec Block 06). */
 const MAP_STAGES = [
   {
@@ -140,7 +140,7 @@ const MAP_STAGES = [
         <p>What does the organization do next?</p>
         <p>
           Search, escalate, reconcile, re-enter, ask the expert, delay, create
-          a workaround, add another approval &mdash; then return to the same
+          a workaround, add another approval, then return to the same
           manual path.
         </p>
       </>
@@ -167,7 +167,7 @@ const MAP_STAGES = [
         <blockquote>
           &ldquo;Quality requires every case to follow the expert path.&rdquo;
         </blockquote>
-        <p>A possible interpretation &mdash; not an established fact.</p>
+        <p>A possible interpretation, not an established fact.</p>
       </>
     ),
   },
@@ -307,12 +307,12 @@ const EXAMPLE_RESULT = [
   },
 ];
 
-/* Block 08: the grounded first shift — one visible operational change, not an
+/* Block 08: the grounded first shift, one visible operational change, not an
    enterprise transformation promise. */
 const FIRST_SHIFTS = [
   "A familiar question does not require the same full reconstruction.",
   "A routine document does not travel the same path as a true exception.",
-  "A department receives the sources it needs — and not the ones it should not see.",
+  "A department receives the sources it needs, and not the ones it should not see.",
   "A representative enters one account conversation with approved, relevant intelligence.",
   "A provider completes one referral through a clearer workflow.",
 ];
@@ -327,19 +327,19 @@ const CREDENTIALS = [
 ];
 
 /* Block 10: the five real operating-example categories the score is built
-   around (spec Block 10) — the public distillation of the ICP matrix. */
+   around (spec Block 10), the public distillation of the ICP matrix. */
 const OPERATING_EXAMPLES = [
   {
     title: "Referral and Document Intake",
-    body: "Incoming referrals arrive as variable, multi-page, incomplete, or separately transmitted documents. The challenge is not only extraction — it is what belongs together, what is missing, what is routine, what needs judgment, and what should happen next.",
+    body: "Incoming referrals arrive as variable, multi-page, incomplete, or separately transmitted documents. The challenge is not only extraction, it is what belongs together, what is missing, what is routine, what needs judgment, and what should happen next.",
   },
   {
     title: "Cross-System Business Questions",
-    body: "Financial, operational, sales, survey, and administrative information exists across several systems. The organization can answer the question — but the path to the answer stays manual and hard to repeat.",
+    body: "Financial, operational, sales, survey, and administrative information exists across several systems. The organization can answer the question, but the path to the answer stays manual and hard to repeat.",
   },
   {
     title: "Secure Internal AI",
-    body: "Different departments need different sources: sales needs approved account intelligence, operations needs procedures, finance needs restricted information. The challenge is not giving everyone access — it is defining governed usefulness.",
+    body: "Different departments need different sources: sales needs approved account intelligence, operations needs procedures, finance needs restricted information. The challenge is not giving everyone access, it is defining governed usefulness.",
   },
   {
     title: "Scheduling and Capacity",
@@ -355,7 +355,7 @@ const OPERATING_EXAMPLES = [
 const HOW_STEPS = [
   {
     title: "Choose One Repeated Business Moment",
-    body: "Focus on one situation — a familiar question that requires repeated research, a highly manual referral workflow, a scheduling decision that leaves the system. Not the whole organization.",
+    body: "Focus on one situation, a familiar question that requires repeated research, a highly manual referral workflow, a scheduling decision that leaves the system. Not the whole organization.",
   },
   {
     title: "Describe What Happens",
@@ -383,7 +383,7 @@ const FINAL_DELIVERABLES = [
 ];
 
 /* Zone A microcopy. The words under every primary CTA carry the artifact spec
-   — free, personalized, cost, and the no-PHI instruction — never a caveat.
+  , free, personalized, cost, and the no-PHI instruction, never a caveat.
    "Not an audit" and the deeper disclaimers live in the FAQ. */
 const CTA_MICROCOPY =
   "Free · Personalized · No credit card · No patient-specific information required";
@@ -413,7 +413,7 @@ function CtaBlock({
 }) {
   return (
     <div className={`flex flex-col items-center gap-4 ${className}`}>
-      {/* Wrapper hosts the ambient light behind the button — see .cta-halo. */}
+      {/* Wrapper hosts the ambient light behind the button, see .cta-halo. */}
       <span className="cta-halo w-full sm:w-auto">
         <ScorecardCta
           variant="signal"
@@ -436,7 +436,7 @@ export default function Home() {
       <LandingAnalytics />
       <main id="main" className="relative flex-1">
         {/* Ambient lighting layers. Both are inert, non-interactive, and sit
-            on z-index -1 behind all content — see globals.css for the model. */}
+            on z-index -1 behind all content, see globals.css for the model. */}
         <div className="ambient-field" aria-hidden />
         <div className="page-vignette" aria-hidden />
 
@@ -468,7 +468,7 @@ export default function Home() {
           </div>
 
           <div className="mx-auto w-full max-w-4xl px-5 sm:px-8">
-            <Reveal delay={160}>
+            <Reveal immediate>
               <VslPlayer />
             </Reveal>
             <Reveal delay={220}>
@@ -510,7 +510,7 @@ export default function Home() {
                 </Reveal>
                 <Reveal delay={60}>
                   <h2 className="text-headline mt-5">
-                    See the Operating Pattern &mdash; Not Just the Symptom
+                    See the Operating Pattern, Not Just the Symptom
                   </h2>
                 </Reveal>
                 <Reveal delay={100}>
@@ -537,7 +537,7 @@ export default function Home() {
                 </Reveal>
               </div>
 
-              {/* On-brand Belief Profile card — an honest, healthcare-ops
+              {/* On-brand Belief Profile card, an honest, healthcare-ops
                   product mock built in-page (labeled illustrative). Replaces
                   the ADHD-specific report screenshot. */}
               <Reveal delay={140}>
@@ -616,7 +616,7 @@ export default function Home() {
               </Reveal>
               <Reveal delay={60}>
                 <blockquote className="border-l-2 border-line pl-5 text-fg">
-                  &ldquo;This is a systems, staffing, or data issue &mdash; not a
+                  &ldquo;This is a systems, staffing, or data issue, not a
                   belief issue.&rdquo;
                 </blockquote>
               </Reveal>
@@ -659,7 +659,7 @@ export default function Home() {
           </ul>
           <Reveal delay={240}>
             <p className="text-body-lg mx-auto mt-9 max-w-2xl font-medium text-fg">
-              The result is a hypothesis to examine &mdash; not a verdict about
+              The result is a hypothesis to examine, not a verdict about
               the organization.
             </p>
           </Reveal>
@@ -683,7 +683,7 @@ export default function Home() {
               <Reveal delay={100}>
                 <p className="text-body-lg mt-6 text-muted">
                   Watch one familiar moment turn into a fresh research project
-                  &mdash; the same way it does every time.
+                 , the same way it does every time.
                 </p>
               </Reveal>
             </div>
@@ -755,7 +755,7 @@ export default function Home() {
 
         {/* ============ Block 05 · Why this is possible now ============
             Two columns: the "why now" narrative on the left, the accumulated
-            intelligence as a tag cluster on the right — wider and more visual
+            intelligence as a tag cluster on the right, wider and more visual
             than a single reading column. */}
         <section className="mx-auto w-full max-w-5xl px-5 py-20 sm:px-8 sm:py-28">
           <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
@@ -802,7 +802,7 @@ export default function Home() {
                   Intelligence you already hold
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-muted">
-                  Years of it &mdash; rarely surfaced at the moment of work:
+                  Years of it, rarely surfaced at the moment of work:
                 </p>
                 <ul className="mt-6 flex list-none flex-wrap gap-2.5">
                   {ACCUMULATED_INTELLIGENCE.map((line, i) => (
@@ -834,7 +834,7 @@ export default function Home() {
               <Reveal delay={120}>
                 <p className="text-body-lg mt-6 text-muted">
                   The score focuses on one healthcare operations moment that
-                  matters now. Not the entire organization &mdash; one repeated
+                  matters now. Not the entire organization, one repeated
                   business situation, broken into five connected stages.
                 </p>
               </Reveal>
@@ -898,7 +898,7 @@ export default function Home() {
               </div>
               <figcaption className="mt-3 text-center text-sm text-faint">
                 Illustrative product interface: you answer a short set of guided
-                questions in your own words &mdash; no patient-specific
+                questions in your own words, no patient-specific
                 information.
               </figcaption>
             </figure>
@@ -1084,7 +1084,7 @@ export default function Home() {
                     I spent years building AI and enterprise systems and
                     repeatedly saw the same limitation: technology could store
                     more information, move it faster, and automate parts of the
-                    workflow &mdash; but it did not automatically make the
+                    workflow, but it did not automatically make the
                     organization more intelligent.
                   </p>
                 </Reveal>
@@ -1095,7 +1095,7 @@ export default function Home() {
                     the work, designing clear boundaries, and turning one
                     successful use case into organizational capability.{" "}
                     <span className="font-medium text-fg">AI Merge</span> was
-                    created to connect those layers &mdash; not to make
+                    created to connect those layers, not to make
                     technology the authority, but to help organizations use AI
                     while strengthening the human and collective intelligence
                     that gives the technology meaning.
@@ -1192,7 +1192,7 @@ export default function Home() {
             </ul>
 
             {/* Participant proof: the AI Merge video reel (same component and
-                clips as the ADHD reference). Framed honestly for B2B — these
+                clips as the ADHD reference). Framed honestly for B2B, these
                 reflect the broader AI Merge experience, not the free score, and
                 one account is never category-wide validation. */}
             <div className="mt-20 border-t border-line pt-16">
@@ -1215,7 +1215,7 @@ export default function Home() {
                   </p>
                 </Reveal>
               </div>
-              <Reveal delay={140}>
+              <Reveal immediate>
                 <div className="mt-10">
                   <TestimonialReel />
                 </div>
@@ -1234,7 +1234,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ==== Block 11 · What this is — and what it is not ==== */}
+        {/* ==== Block 11 · What this is, and what it is not ==== */}
         <section className="mx-auto w-full max-w-2xl px-5 py-20 sm:px-8 sm:py-28">
           <Reveal>
             <ChapterMark>Keep what works</ChapterMark>
@@ -1286,7 +1286,7 @@ export default function Home() {
             <Reveal delay={60}>
               <p>
                 It helps make one operating assumption visible enough to examine
-                &mdash; and one bounded evidence opportunity easier to identify.
+               , and one bounded evidence opportunity easier to identify.
               </p>
             </Reveal>
           </div>
@@ -1356,7 +1356,7 @@ export default function Home() {
                       It may be visible through workflow design, ownership,
                       escalation, incentives, system configuration, repeated
                       decisions, approval patterns, and leadership behavior. The
-                      score treats that assumption as a hypothesis &mdash; not an
+                      score treats that assumption as a hypothesis, not an
                       established fact.
                     </p>
                   </FaqItem>
@@ -1488,7 +1488,7 @@ export default function Home() {
                     <p>
                       It does not independently access EHRs, financial systems,
                       email, CRM, employee systems, patient records, or internal
-                      company files &mdash; unless a later, separately approved
+                      company files, unless a later, separately approved
                       implementation explicitly provides governed access.
                     </p>
 

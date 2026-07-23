@@ -117,7 +117,7 @@ export default function AdminPage() {
 
   useEffect(() => {
     // Initial data load on mount; the sync setState is the login redirect
-    // when no password is stored — intentional, not a cascading render.
+    // when no password is stored, intentional, not a cascading render.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void init();
   }, [init]);
@@ -171,7 +171,7 @@ export default function AdminPage() {
   }, [authedFetch]);
 
   // Per-entry download: the full entry is already on the client, so the CSV
-  // is built locally — same columns as the bulk export.
+  // is built locally, same columns as the bulk export.
   const handleDownloadEntry = useCallback((entry: WaitlistEntry) => {
     const blob = new Blob([entriesToCsv([entry])], {
       type: "text/csv;charset=utf-8",

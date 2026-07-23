@@ -1,17 +1,17 @@
-# Keyword Map — adhd.aimerge.live
+# Keyword Map, adhd.aimerge.live
 
-**Site:** https://adhd.aimerge.live/ — ADHD clarity/coaching program for founders & executives, led by Manuj Aggarwal. Waitlist + paid 1:1 clarity calls; program $2,500–$10,000.
+**Site:** https://adhd.aimerge.live/, ADHD clarity/coaching program for founders & executives, led by Manuj Aggarwal. Waitlist + paid 1:1 clarity calls; program $2,500-$10,000.
 **Source:** `Keyword Tool Export - Keyword Suggestions - adhd for entrepreneurs.csv`
 
 ---
 
 ## ⚠️ Important methodology note (read first)
 
-Your CSV is a **Keyword Tool / Google Ads–style export**, not a KWFinder export. It has **no real SEO Keyword Difficulty (KD) column**. It has a **Competition** column, but that is the **Google Ads auction metric (0–100)** — advertiser demand, *not* organic ranking difficulty.
+Your CSV is a **Keyword Tool / Google Ads-style export**, not a KWFinder export. It has **no real SEO Keyword Difficulty (KD) column**. It has a **Competition** column, but that is the **Google Ads auction metric (0-100)**, advertiser demand, *not* organic ranking difficulty.
 
 Per your instruction, this report shows **both**:
-- **Competition (Ads 0–100)** — straight from your data.
-- **Est. SEO KD (0–100)** — my estimate, based on SERP type (listicles/stats/questions = easier) and how niche the term is. **These are directional estimates, not measured KD.** For verified KD, pull these terms through Ahrefs/Semrush/KWFinder.
+- **Competition (Ads 0-100)**, straight from your data.
+- **Est. SEO KD (0-100)**, my estimate, based on SERP type (listicles/stats/questions = easier) and how niche the term is. **These are directional estimates, not measured KD.** For verified KD, pull these terms through Ahrefs/Semrush/KWFinder.
 
 ---
 
@@ -54,7 +54,7 @@ Ranked by relevance to your buyer × volume × low difficulty. **QW = Quick Win 
 | 9 | is adhd good for entrepreneurs | n/a | n/a | 20 | Informational | Med | ✅ |
 | 10 | how to be successful with adhd | 90 | 44 | 40 | Informational | Med | ❌ |
 
-> **Read:** #1–3 are the same concept (synonyms, identical volume profile, Comp 4) — one anchor topic worth ~3,000 combined searches/mo, and genuinely winnable. #5–6 are your **money keywords** (pure buyer intent) — low volume but the visitors are ready to book. #7–9 are cheap, high-trust top-of-funnel content that feeds the waitlist.
+> **Read:** #1-3 are the same concept (synonyms, identical volume profile, Comp 4), one anchor topic worth ~3,000 combined searches/mo, and genuinely winnable. #5-6 are your **money keywords** (pure buyer intent), low volume but the visitors are ready to book. #7-9 are cheap, high-trust top-of-funnel content that feeds the waitlist.
 
 ---
 
@@ -72,7 +72,7 @@ Ranked by relevance to your buyer × volume × low difficulty. **QW = Quick Win 
 - *Books/Resources:* adhd entrepreneur book, best books for adhd entrepreneurs
 
 **Transactional** (ready to act → homepage/offer/waitlist):
-- The coaching terms above double as transactional when paired with your CTA. There are **no pure "buy/price" keywords** in this dataset — your buyer searches the *coaching* terms, not "buy adhd coaching." Capture intent with strong CTAs on those pages.
+- The coaching terms above double as transactional when paired with your CTA. There are **no pure "buy/price" keywords** in this dataset, your buyer searches the *coaching* terms, not "buy adhd coaching." Capture intent with strong CTAs on those pages.
 
 **Six topic clusters:** ① Core ADHD+Founder · ② Coaching (money pages) · ③ Stats/Prevalence · ④ Famous/Inspiration · ⑤ ADHD-as-Advantage · ⑥ Systems/Productivity.
 
@@ -115,7 +115,7 @@ Ranked by relevance to your buyer × volume × low difficulty. **QW = Quick Win 
 
 3. **"Is ADHD Actually an Entrepreneurial Superpower? The Honest Answer"**
    - Primary: `is adhd good for entrepreneurs` · also `adhd entrepreneur superpower`, `is entrepreneurship good for adhd`
-   - Angle: myth-bust both ways (advantage *and* the trap) — positions your program as the bridge.
+   - Angle: myth-bust both ways (advantage *and* the trap), positions your program as the bridge.
 
 4. **"15 ADHD-Friendly Business Ideas That Work With How You're Wired"**
    - Primary: `adhd business ideas` (40)
@@ -123,16 +123,16 @@ Ranked by relevance to your buyer × volume × low difficulty. **QW = Quick Win 
 
 5. **"How to Be Successful With ADHD as a Founder: An Operating System That Sticks"**
    - Primary: `how to be successful with adhd` (90) · also `adhd entrepreneur tips`, `adhd tools for entrepreneurs`
-   - Angle: your core methodology preview — closest post to the paid offer; strong waitlist CTA.
+   - Angle: your core methodology preview, closest post to the paid offer; strong waitlist CTA.
 
 ---
 
 ## 6. Recommended next actions
 
-1. **Homepage:** work `adhd and entrepreneurs` / `adhd coach for entrepreneurs` into the title tag, H1/H2s, and intro copy (currently the page reads emotionally but doesn't use these exact phrases — see the SEO audit).
-2. **Build the offer/coaching page** targeting the money keywords (#5–6) with a clear booking CTA.
+1. **Homepage:** work `adhd and entrepreneurs` / `adhd coach for entrepreneurs` into the title tag, H1/H2s, and intro copy (currently the page reads emotionally but doesn't use these exact phrases, see the SEO audit).
+2. **Build the offer/coaching page** targeting the money keywords (#5-6) with a clear booking CTA.
 3. **Publish the 5 posts** above over the first content cycle; start with #2 (highest volume) and #1 (most linkable).
-4. **Add an FAQ block** capturing the question keywords (`do entrepreneurs have adhd`, `can adhd be entrepreneur`) — also feeds rich results.
+4. **Add an FAQ block** capturing the question keywords (`do entrepreneurs have adhd`, `can adhd be entrepreneur`), also feeds rich results.
 5. **Verify KD** for the top 10 in a real SEO tool before committing budget; the KD here is estimated.
 
 *Cleaned dataset: `keyword-shortlist.csv` (same folder).*
