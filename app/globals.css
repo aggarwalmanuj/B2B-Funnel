@@ -154,6 +154,9 @@ body {
   line-height: 1.78;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  /* Mirror the html clip so no decorative bleed can produce a horizontal
+     scrollbar on any device. */
+  overflow-x: clip;
 }
 
 /* Never let a form control render below 16px: iOS auto-zooms the viewport on
@@ -252,6 +255,12 @@ select {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   white-space: nowrap;
+  /* Never let a long label's intrinsic (nowrap) width push the button, and the
+     page, wider than its container: this was the source of horizontal overflow
+     on narrow phones. The button may shrink to its box; full-width variants
+     below re-enable wrapping so the label stays legible. */
+  max-width: 100%;
+  min-width: 0;
   cursor: pointer;
   transition:
     background-color var(--dur-polish) var(--ease-polish),
@@ -260,8 +269,24 @@ select {
     box-shadow var(--dur-polish) var(--ease-polish),
     transform var(--dur-polish) var(--ease-polish);
 }
+/* Full-width buttons (the mobile CTA layout uses `w-full`) get a slightly
+   tighter box and are allowed to wrap onto two short lines rather than force
+   horizontal overflow. Line height tightened so a two-line label still looks
+   like one pill. */
+.btn.w-full {
+  white-space: normal;
+  padding-left: 1.1rem;
+  padding-right: 1.1rem;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
 .btn-lg {
   padding: 1rem 2rem;
+}
+.btn-lg.w-full {
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
 }
 .btn:focus-visible {
   outline: 2px solid var(--signal);
@@ -439,7 +464,11 @@ select {
      top of the section and only its upper falloff reached the type. */
   top: -8rem;
   height: 860px;
-  width: min(900px, 150vw);
+  /* Capped at 100vw so this decorative orb never adds document width on narrow
+     phones (150vw pushed ~98px past each edge at 390px). overflow-x:clip hides
+     the scrollbar, but keeping the element itself within the viewport avoids
+     any phantom horizontal scroll width entirely. */
+  width: min(900px, 100vw);
   transform: translateX(-50%);
   border-radius: 9999px;
   background: rgb(var(--glow) / .05);

@@ -383,12 +383,15 @@ const FINAL_DELIVERABLES = [
 ];
 
 /* Zone A microcopy. The words under every primary CTA carry the artifact spec
-  , free, personalized, cost, and the no-PHI instruction, never a caveat.
+   (free, personalized, cost, and the no-PHI instruction), never a caveat.
    "Not an audit" and the deeper disclaimers live in the FAQ. */
 const CTA_MICROCOPY =
   "Free · Personalized · No credit card · No patient-specific information required";
 
+/* Full label on tablet/desktop; a shorter label on phones so the pill never
+   forces horizontal overflow and stays a comfortable tap target. */
 const CTA_LABEL = "Get Your Free Healthcare Operations Belief Score";
+const CTA_LABEL_SHORT = "Get Your Free Operations Belief Score";
 
 function ChapterMark({ children }: { children: React.ReactNode }) {
   return (
@@ -399,18 +402,24 @@ function ChapterMark({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Primary CTA + the reassurance line beneath it. */
+/** Primary CTA + the reassurance line beneath it. Renders a short label on
+ *  phones and the full label from the `sm` breakpoint up. Pass an explicit
+ *  `label` to override both. */
 function CtaBlock({
   location,
-  label = CTA_LABEL,
+  label,
+  labelShort,
   microcopy = CTA_MICROCOPY,
   className = "",
 }: {
   location: CtaLocation;
   label?: string;
+  labelShort?: string;
   microcopy?: string;
   className?: string;
 }) {
+  const full = label ?? CTA_LABEL;
+  const short = labelShort ?? (label ? label : CTA_LABEL_SHORT);
   return (
     <div className={`flex flex-col items-center gap-4 ${className}`}>
       {/* Wrapper hosts the ambient light behind the button, see .cta-halo. */}
@@ -421,7 +430,8 @@ function CtaBlock({
           location={location}
           className="w-full min-h-11 sm:w-auto"
         >
-          {label}
+          <span className="sm:hidden">{short}</span>
+          <span className="hidden sm:inline">{full}</span>
         </ScorecardCta>
       </span>
       <p className="text-center text-sm text-faint">{microcopy}</p>

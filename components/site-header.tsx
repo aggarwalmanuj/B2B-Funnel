@@ -45,7 +45,7 @@ export function SiteHeader() {
             <ScorecardCta variant="signal" location="header">
               {/* Long label overflows a 360px viewport next to the logo. */}
               <span className="hidden sm:inline">Free Operations Score</span>
-              <span className="sm:hidden">Free Score</span>
+              <span className="sm:hidden">Operations Score</span>
             </ScorecardCta>
           </span>
         </div>
