@@ -243,7 +243,7 @@ export function ApplyModal() {
       trackWhenReady("CompleteRegistration", {
         content_name: "waitlist",
         status: true,
-        source: "adhd",
+        source: "b2b-healthcare-ops",
       });
       trackCustom("WaitlistJoined");
       phCapture("waitlist_submitted");

@@ -49,7 +49,7 @@ export function ScorecardCta({
       trackCustom("ScorecardClick", {
         lp: LP_SLUG,
         location,
-        utm_campaign: getStoredFirstTouch().utmCampaign ?? "adhd-doorway",
+        utm_campaign: getStoredFirstTouch().utmCampaign ?? "b2b-healthcare-ops-doorway",
       });
     }
   };

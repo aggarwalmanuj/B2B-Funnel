@@ -5,12 +5,14 @@
 
 import { getStoredFirstTouch } from "./attribution";
 
-/** The Belief Score entry point for this funnel (the "adhd doorway"). */
+/** The Belief Score entry point for this funnel (the Healthcare Operations
+ *  doorway). TODO(launch): point at the live B2B Healthcare Operations score URL
+ *  once it exists. */
 export const SCORECARD_BASE_URL =
   "https://www.aimerge.live/challenge/audience";
 
 /** Short slug identifying THIS landing page / funnel. */
-export const LP_SLUG = "adhd";
+export const LP_SLUG = "b2b-healthcare-ops";
 
 /**
  * Channel defaults for organic / direct visitors who carry no stored ad
@@ -18,9 +20,9 @@ export const LP_SLUG = "adhd";
  * per-param below, and `lp` always marks the doorway regardless of source.
  */
 const DEFAULT_UTMS: Record<string, string> = {
-  utm_source: "adhd",
+  utm_source: "b2b-healthcare-ops",
   utm_medium: "organic",
-  utm_campaign: "adhd-doorway",
+  utm_campaign: "b2b-healthcare-ops-doorway",
 };
 
 const REF_STORAGE_KEY = "aimerge-ref";
