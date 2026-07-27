@@ -24,8 +24,8 @@ export function SiteHeader() {
     <header
       className={`sticky top-0 z-30 border-b transition-[background-color,border-color,backdrop-filter] duration-250 ease-[cubic-bezier(0.22,0.61,0.36,1)] ${
         scrolled
-          ? "border-(--border-soft) bg-bg/75 backdrop-blur-lg"
-          : "border-transparent"
+          ? "border-line bg-bg/75 backdrop-blur-lg"
+          : "border-line"
       }`}
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
