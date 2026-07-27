@@ -134,7 +134,9 @@ export function VslPlayer() {
             type="button"
             onClick={startWithSound}
             className="group absolute inset-0 z-10 flex cursor-pointer items-center justify-center"
-            aria-label="Unmute and play the video from the beginning"
+            // No aria-label: the visible text ("Your video is playing. Click to
+            // unmute.") is the accessible name, so it can never mismatch (WCAG
+            // 2.5.3). The button restarts from 0 and unmutes on click.
           >
             <span className="flex flex-col items-center gap-2 rounded-2xl bg-bg/75 px-5 py-4 text-center backdrop-blur-sm transition-transform duration-300 group-hover:scale-[1.03] sm:gap-4 sm:px-12 sm:py-9">
               <svg

@@ -34,7 +34,9 @@
      components already use (bg-bg, text-fg, bg-surface, border-line, …). */
   --bg: var(--background);
   --fg: var(--ink);                  /* headings + primary text */
-  --accent-contrast: var(--background);
+  /* Text on accent-filled buttons. White (not navy) so accent buttons clear
+     WCAG AA: on --accent #2a6b85 white = 5.93:1 vs navy's 2.45:1. */
+  --accent-contrast: #ffffff;
   --surface: var(--card);
   --surface-2: var(--secondary);
   --border-strong: var(--input);
@@ -93,7 +95,10 @@
   --popover: #ffffff;
   --secondary: #d5e0e7;
   --muted-foreground: #557280;
-  --accent: #2a8f9e;
+  /* Darkened one step (#2a8f9e→#217e8c) so white button text clears AA (4.74:1).
+     Aurora is a dormant optional variant; Marine is the rendered default. */
+  --accent: #217e8c;
+  --accent-contrast: #ffffff;
   --border: #c1cfd8;
   --input: #c1cfd8;
   --signal: #2a8f9e;

@@ -35,6 +35,9 @@ export function MobileStickyCta() {
           variant="signal"
           size="lg"
           location="mobile_sticky"
+          // When the bar is hidden (aria-hidden), the link must also leave the
+          // tab order so aria-hidden never wraps a focusable element.
+          tabIndex={visible ? undefined : -1}
           className={`w-full min-h-11 ${visible ? "" : "pointer-events-none"}`}
         >
           Get My Healthcare Operations Score

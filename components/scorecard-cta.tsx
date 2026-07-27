@@ -14,6 +14,8 @@ type ScorecardCtaProps = {
   variant?: "primary" | "signal" | "ghost";
   size?: "md" | "lg";
   className?: string;
+  /** Forwarded to the anchor. Set to -1 to remove a hidden CTA from tab order. */
+  tabIndex?: number;
 };
 
 // The URL depends on client-only state (localStorage / cookies). Nothing
@@ -26,6 +28,7 @@ export function ScorecardCta({
   variant = "primary",
   size = "md",
   className = "",
+  tabIndex,
 }: ScorecardCtaProps) {
   // SSR and the first hydration render emit the bare entry point (no mismatch,
   // and a fast pre-hydration click still lands correctly); the client snapshot
@@ -65,6 +68,7 @@ export function ScorecardCta({
     <a
       href={href}
       onClick={handleClick}
+      tabIndex={tabIndex}
       data-cta-location={location}
       className={`btn ${variantClass} ${size === "lg" ? "btn-lg" : ""} ${className}`}
     >
