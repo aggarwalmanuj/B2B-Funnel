@@ -43,9 +43,10 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center gap-2.5">
           <span className="cta-halo">
             <ScorecardCta variant="signal" location="header">
-              {/* Long label overflows a 360px viewport next to the logo. */}
+              {/* Long label overflows a 360px viewport next to the logo.
+                  The trailing arrow is the ScorecardCta chevron, not literal text. */}
               <span className="hidden sm:inline">Free Operations Score</span>
-              <span className="sm:hidden">Operations Score</span>
+              <span className="sm:hidden">Free Score</span>
             </ScorecardCta>
           </span>
         </div>

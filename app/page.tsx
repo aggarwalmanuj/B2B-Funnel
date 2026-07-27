@@ -514,7 +514,14 @@ export default function Home() {
               <VslPlayer />
             </Reveal>
             <Reveal delay={220}>
-              <CtaBlock location="hero" className="mt-8" />
+              {/* Hero CTA shows the full label on every breakpoint (no mobile
+                  shortening); the button wraps to two lines on narrow screens. */}
+              <CtaBlock
+                location="hero"
+                label={CTA_LABEL}
+                labelShort={CTA_LABEL}
+                className="mt-8"
+              />
             </Reveal>
             <Reveal delay={280}>
               <p className="mt-3 text-center text-sm text-faint">
