@@ -3,8 +3,9 @@
 // graph, so the few links the site does earn are attributed to a recognised
 // organisation rather than an anonymous URL. @id values are shared across the
 // graph so the nodes reference each other.
-// TODO(launch): set to the deployed B2B doorway origin.
-const SITE = "https://b2b.aimerge.live";
+// Origin comes from lib/site.ts (single source of truth). The sameAs profiles
+// below are the parent brand / external profiles and stay distinct on purpose.
+import { SITE_URL as SITE } from "@/lib/site";
 
 // Same-entity profiles. Add the brand's public X / YouTube URLs here as they go
 // live, each one strengthens entity recognition.

@@ -1,10 +1,8 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 
-// Canonical public origin. Hardcoded to the deployed subdomain rather than
-// NEXT_PUBLIC_SITE_URL because that env var currently points at aimerge.live,
-// which is not the domain we want crawlers to index.
-// TODO(launch): set to the deployed B2B doorway origin.
-const SITE_URL = "https://b2b.aimerge.live";
+// Canonical public origin comes from the shared lib/site.ts constant so
+// robots, sitemap, metadata, and structured data can never diverge.
 
 export default function robots(): MetadataRoute.Robots {
   return {

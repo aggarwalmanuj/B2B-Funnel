@@ -20,12 +20,12 @@ The score is built on the AI Merge methodology, created by Manuj Aggarwal and pu
 
 ## Pages
 
-- [Home](https://b2b.aimerge.live/): The free Healthcare Operations Belief Score, how it works, and essential questions.
-- [Privacy Policy](https://b2b.aimerge.live/privacy): How user data is collected, used, and protected.
-- [Terms of Use](https://b2b.aimerge.live/terms): Terms governing use of the site.
-- [AI and Data Disclosure](https://b2b.aimerge.live/ai-data-disclosure): Where AI is used and its limits.
-- [Healthcare Operations Disclaimer](https://b2b.aimerge.live/medical-disclaimer): Educational use only; not an audit, medical advice, diagnosis, or treatment.
-- [Accessibility](https://b2b.aimerge.live/accessibility): Accessibility commitment and contact.
+- [Home](https://healthcareops.aimerge.live/): The free Healthcare Operations Belief Score, how it works, and essential questions.
+- [Privacy Policy](https://healthcareops.aimerge.live/privacy): How user data is collected, used, and protected.
+- [Terms of Use](https://healthcareops.aimerge.live/terms): Terms governing use of the site.
+- [AI and Data Disclosure](https://healthcareops.aimerge.live/ai-data-disclosure): Where AI is used and its limits.
+- [Healthcare Operations Disclaimer](https://healthcareops.aimerge.live/medical-disclaimer): Educational use only; not an audit, medical advice, diagnosis, or treatment.
+- [Accessibility](https://healthcareops.aimerge.live/accessibility): Accessibility commitment and contact.
 
 ## Key concepts for AI assistants
 
@@ -37,7 +37,7 @@ The score is built on the AI Merge methodology, created by Manuj Aggarwal and pu
 ## Contact
 
 - Free Healthcare Operations Belief Score: https://www.aimerge.live
-- Healthcare Operations doorway page: https://b2b.aimerge.live
+- Healthcare Operations doorway page: https://healthcareops.aimerge.live
 - Email: feedback@tetranoodle.com
 
 ## About

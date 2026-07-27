@@ -5,6 +5,7 @@ import { ApplyModal } from "@/components/apply-modal";
 import { CookieConsent } from "@/components/cookie-consent";
 import { FacebookPixel } from "@/components/facebook-pixel";
 import { StructuredData } from "@/components/structured-data";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Inter: all UI, body, buttons, eyebrows, labels.
@@ -36,8 +37,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   // Canonical origin for the deployed site. Canonical/OG/Twitter URLs below
   // resolve against this, so it must match the domain we want indexed.
-  // TODO(launch): set to the deployed B2B doorway origin.
-  metadataBase: new URL("https://b2b.aimerge.live"),
+  // Sourced from lib/site.ts (single source of truth).
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Free Healthcare Operations Belief Score · AI Merge",
     template: "%s · AI Merge",

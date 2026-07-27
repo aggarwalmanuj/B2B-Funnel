@@ -80,7 +80,7 @@ const SKEPTIC_ASSUMPTIONS = [
 const RECOGNITION_ACTS = [
   {
     label: "The Question",
-    lead: "“Why did this result change? What happened with this referral source?”",
+    lead: "“Why did this result change? What happened with this referral source? Which process are we supposed to follow?”",
     body: "A leader asks something the organization has effectively answered before. The information exists. It always does.",
   },
   {
@@ -102,8 +102,23 @@ const RECOGNITION_LOOP = [
   "several people search",
   "expert fills the gaps",
   "answer is produced",
+  "immediate need is resolved",
   "manual reconstruction gets the credit",
   "the next question follows the same path",
+];
+
+/* Block 04: the belief the reinforcing loop trains the organization into, and
+   the consequences that assumption quietly protects. This is the payoff the
+   section builds toward; restored from the approved copy (was dropped in the
+   original build). */
+const RECOGNITION_CONSEQUENCES = [
+  "repeated research",
+  "expert interruption",
+  "inconsistent interpretation",
+  "slow decisions",
+  "duplicated work",
+  "underused operational history",
+  "shallow AI adoption",
 ];
 
 /* Block 05: the accumulated intelligence that systems can't usually surface. */
@@ -130,6 +145,14 @@ const MAP_STAGES = [
           A familiar leadership question requires several people to search
           different systems.
         </blockquote>
+        <blockquote>
+          A routine referral follows the same full manual path as an
+          exceptional case.
+        </blockquote>
+        <blockquote>
+          A department wants AI access, but the organization cannot clearly
+          define what that role should see.
+        </blockquote>
       </>
     ),
   },
@@ -153,8 +176,8 @@ const MAP_STAGES = [
         <p>What legitimate constraints must remain visible?</p>
         <p>
           Data quality, staffing, changing requirements, professional judgment,
-          system limits, privacy, security, regulation, unclear ownership. The
-          score does not erase these.
+          system limits, privacy, security, regulation, unclear ownership,
+          incomplete information. The score does not erase these.
         </p>
       </>
     ),
@@ -167,6 +190,13 @@ const MAP_STAGES = [
         <blockquote>
           &ldquo;Quality requires every case to follow the expert path.&rdquo;
         </blockquote>
+        <blockquote>
+          &ldquo;The accounting report should contain the full business
+          explanation.&rdquo;
+        </blockquote>
+        <blockquote>
+          &ldquo;AI access must be broad to become useful.&rdquo;
+        </blockquote>
         <p>A possible interpretation, not an established fact.</p>
       </>
     ),
@@ -178,7 +208,9 @@ const MAP_STAGES = [
         <p>What small, observable result would suggest another reality is possible?</p>
         <p>
           One recurring question answered through an approved, reusable path.
-          One document class split into routine and exception handling.
+          One document class split into routine and exception handling. One
+          department using approved internal AI sources. One provider workflow
+          measured before and after a bounded improvement.
         </p>
       </>
     ),
@@ -747,6 +779,34 @@ export default function Home() {
               </div>
             </Reveal>
 
+            {/* The belief the loop trains, then the consequences it protects.
+                Restored from the approved copy (the section's payoff). */}
+            <Reveal delay={130}>
+              <div className="mx-auto mt-14 max-w-3xl">
+                <p className="text-body-lg text-muted">
+                  The organization may gradually begin acting as though:
+                </p>
+                <blockquote className="text-title mt-4 border-l-2 border-signal pl-6">
+                  &ldquo;The information is available because a capable person
+                  can eventually find it.&rdquo;
+                </blockquote>
+                <p className="text-body-lg mt-8 text-muted">
+                  That assumption may protect continuity in the short term. It
+                  may also reinforce:
+                </p>
+                <ul className="mt-5 flex list-none flex-wrap gap-2.5">
+                  {RECOGNITION_CONSEQUENCES.map((line) => (
+                    <li key={line}>
+                      <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-2 text-sm text-muted">
+                        <span className="list-dot shrink-0" aria-hidden />
+                        {line}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+
             <Reveal delay={140}>
               <p className="text-headline mx-auto mt-14 max-w-3xl text-center">
                 The organization may not have an information problem.{" "}
@@ -792,6 +852,19 @@ export default function Home() {
                     New AI and retrieval capabilities can make a smaller starting
                     point possible: one approved question, one source set, one
                     department, one workflow, one carefully governed proof.
+                  </p>
+                </Reveal>
+                {/* Liability-limiting lines from the approved copy (restored). */}
+                <Reveal delay={160}>
+                  <p>The technology does not decide what is true.</p>
+                </Reveal>
+                <Reveal delay={180}>
+                  <p>It does not replace accountable judgment.</p>
+                </Reveal>
+                <Reveal delay={200}>
+                  <p>
+                    It does not remove privacy, security, financial, clinical, or
+                    compliance obligations.
                   </p>
                 </Reveal>
               </div>

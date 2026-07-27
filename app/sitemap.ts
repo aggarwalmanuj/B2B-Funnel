@@ -1,8 +1,5 @@
 import type { MetadataRoute } from "next";
-
-// Keep in sync with the SITE_URL in app/robots.ts.
-// TODO(launch): set to the deployed B2B doorway origin.
-const SITE_URL = "https://b2b.aimerge.live";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
