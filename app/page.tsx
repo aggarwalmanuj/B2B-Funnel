@@ -477,14 +477,13 @@ export default function Home() {
       <SiteHeader />
       <LandingAnalytics />
       <main id="main" className="relative flex-1">
-        {/* Ambient lighting layers. Both are inert, non-interactive, and sit
-            on z-index -1 behind all content, see globals.css for the model. */}
-        <div className="ambient-field" aria-hidden />
-        <div className="page-vignette" aria-hidden />
+        {/* Clean marine ground: the only decorative light is the soft bloom
+            behind the hero video (.hero-glow), matching the Retargeting page.
+            The page-wide ambient-field / page-vignette / spotlight-hero layers
+            were removed for that cleaner, flatter canvas. */}
 
         {/* ================= Block 01 · Hero ================= */}
         <section id="hero" className="relative overflow-hidden">
-          <div className="spotlight-hero" aria-hidden />
           <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-5 pb-18 pt-12 text-center sm:px-8 sm:pt-16">
             <Reveal>
               <p className="cred-chip">
@@ -911,7 +910,7 @@ export default function Home() {
 
         {/* ============ Block 06 · The Business Belief Map ============ */}
         <section className="border-t border-line bg-surface">
-          <div className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+          <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
             <div className="mx-auto max-w-2xl text-center">
               <Reveal>
                 <ChapterMark>The mechanism</ChapterMark>
@@ -959,7 +958,7 @@ export default function Home() {
         </section>
 
         {/* ====== Block 07 · Process demonstration + example profile ====== */}
-        <section className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+        <section className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
           <div className="mx-auto max-w-2xl text-center">
             <Reveal>
               <ChapterMark>From your words to your profile</ChapterMark>
@@ -1133,7 +1132,7 @@ export default function Home() {
         </section>
 
         {/* ==== Block 09 · Founder, methodology, and credibility ==== */}
-        <section className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+        <section className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
           <div className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <Reveal className="relative">
               <div className="relative overflow-hidden rounded-2xl border border-line">

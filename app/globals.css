@@ -9,24 +9,26 @@
 
 :root,
 [data-palette="marine"] {
-  /* Exact brand tokens */
-  --background: #0f2c3b;
-  /* Nudged up from #a8c4d0: body copy carries most of this page, and the
-     extra step of contrast reads as crisper without changing the hue. */
-  --foreground: #b3ccd7;
-  --ink: #eaf0f4;
-  --card: #163a4d;
-  --popover: #163a4d;
-  --secondary: #194254;
-  --muted-surface: #1d4960;
+  /* Marine brand tokens. Ground deepened to match the Retargeting page's
+     darker marine canvas (bg #0a232e + darker cards/surfaces); the teal accent
+     family is unchanged. --muted-foreground is intentionally kept at the B2B
+     value (#95b5c4, not the retarget page's darker #7fa0ae) so faint captions
+     and eyebrows stay above WCAG AA on the deeper ground. */
+  --background: #0a232e;
+  --foreground: #b6cdd8;
+  --ink: #eff5f8;
+  --card: #103039;
+  --popover: #103039;
+  --secondary: #103642;
+  --muted-surface: #16414f;
   --muted-foreground: #95b5c4;
   --accent: #2a6b85;
-  --border: #245a73;
+  --border: #204b5c;
   --input: #2c6b87;
-  --signal: #5fc5d4;
+  --signal: #5ec8d6;
   --destructive: #dc2626;
-  --glow: 95 197 212;
-  --shadow-ink: 5, 18, 26;
+  --glow: 94 200 214;
+  --shadow-ink: 2, 12, 18;
   --radius: 0.75rem;
   color-scheme: dark;
 
@@ -192,7 +194,7 @@ select {
   font-family: var(--font-serif);
   font-weight: 400;
   font-optical-sizing: auto;
-  font-size: clamp(2.1rem, 1.45rem + 3.4vw, 5.6rem);
+  font-size: clamp(2rem, 1.4rem + 3vw, 4.9rem);
   line-height: 1.08;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -207,8 +209,8 @@ select {
   font-family: var(--font-serif);
   font-weight: 400;
   font-optical-sizing: auto;
-  font-size: clamp(1.7rem, 1.3rem + 2vw, 3.05rem);
-  line-height: 1.14;
+  font-size: clamp(1.6rem, 1.25rem + 1.7vw, 2.7rem);
+  line-height: 1.16;
   letter-spacing: -0.015em;
   color: var(--ink);
   text-wrap: balance;
@@ -231,8 +233,8 @@ select {
   color: var(--foreground);
 }
 .text-body-lg {
-  font-size: clamp(1.12rem, 1.02rem + 0.45vw, 1.3rem);
-  line-height: 1.85;
+  font-size: clamp(1.05rem, 0.98rem + 0.4vw, 1.2rem);
+  line-height: 1.7;
 }
 .text-eyebrow {
   font-family: var(--font-sans);
@@ -482,19 +484,6 @@ select {
   z-index: -1;
 }
 
-/* Very large blur radii are the most expensive thing on this page to raster.
-   Phones get a smaller source and a tighter radius, visually equivalent at
-   that viewport width, materially cheaper on a mobile GPU. */
-@media (max-width: 640px) {
-  .spotlight-hero {
-    height: 520px;
-    filter: blur(110px);
-  }
-  .hero-glow {
-    filter: blur(90px);
-  }
-}
-
 /* Viewport-anchored lighting. Fixed, so both layers stay registered to the
    screen rather than the document: the vignette always hugs the screen edge,
    and the top-right key light stays behind the sticky header CTA at every
@@ -583,23 +572,22 @@ select {
    Offset downward (55%) so the card appears to float above the light rather
    than be wrapped by it. This one earns its filter: blur(), it is the only
    source close enough to content that gradient stops alone would band. */
-/* Key light behind the hero video: the card's own footprint, tinted, scaled
-   past its edges and blurred until no shape survives. Matching the source to
-   the card's geometry is what makes the light feel like it belongs to the
-   object rather than being a decoration parked behind it. */
+/* Soft glow bloom behind the hero video, concentrated at the top-center of the
+   frame (matches the Retargeting page's clean single-glow treatment). A single
+   radial gradient blurred so no shape survives; the light reads as coming from
+   just above the video rather than wrapping the whole card. */
 .hero-glow {
   position: absolute;
-  inset: 0;
-  background: rgb(var(--glow) / .055);
-  filter: blur(140px);
-  /* Nudged down as well as out, so the light clearly sits behind and below the
-     card, the cue that sells "elevated" rather than "outlined". */
-  transform: scale(1.22) translateY(4%);
+  inset: -12%;
+  background: radial-gradient(
+    circle at 50% 40%,
+    rgb(var(--glow) / 0.22),
+    transparent 62%
+  );
+  filter: blur(48px);
   pointer-events: none;
   z-index: -1;
-  /* Rests below full strength so hover has somewhere to go, opacity clamps
-     at 1, so a resting value of 1 would make the hover a no-op. */
-  opacity: 0.85;
+  opacity: 0.9;
   transition: opacity var(--dur-polish) var(--ease-polish);
 }
 .vsl-stage:hover .hero-glow {

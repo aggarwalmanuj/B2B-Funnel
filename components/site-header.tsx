@@ -45,7 +45,7 @@ export function SiteHeader() {
             <ScorecardCta variant="signal" location="header">
               {/* Long label overflows a 360px viewport next to the logo.
                   The trailing arrow is the ScorecardCta chevron, not literal text. */}
-              <span className="hidden sm:inline">Free Operations Score</span>
+              <span className="hidden sm:inline">Free Healthcare Operations Score</span>
               <span className="sm:hidden">Free Score</span>
             </ScorecardCta>
           </span>
