@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { BreadcrumbStructuredData } from "@/components/structured-data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Medical Disclaimer",
   description:
     "The ADHD Belief Score is an educational, reflective tool. It is not medical advice, diagnosis, treatment, or crisis support.",
-};
+  path: "/medical-disclaimer",
+});
 
 export default function MedicalDisclaimerPage() {
   return (
     <>
       <SiteHeader />
+      <BreadcrumbStructuredData name="Medical Disclaimer" path="/medical-disclaimer" />
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-5 py-16 sm:px-8">
         <h1 className="text-headline">Medical Disclaimer</h1>
         <p className="mt-2 text-sm text-faint">Last updated: July 14, 2026</p>

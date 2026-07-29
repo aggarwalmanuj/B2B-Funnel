@@ -7,6 +7,7 @@ import { ScorecardCta } from "@/components/scorecard-cta";
 import { SectionViewTracker } from "@/components/section-view-tracker";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { HomeStructuredData } from "@/components/structured-data";
 import { TestimonialReel } from "@/components/testimonial-reel";
 import { VslPlayer } from "@/components/vsl-player";
 import type { CtaLocation } from "@/lib/analytics";
@@ -475,6 +476,9 @@ export default function Home() {
   return (
     <>
       <SiteHeader />
+      {/* FAQ + video JSON-LD: homepage only, because only this page renders the
+          Essential Questions accordion and the VSL they describe. */}
+      <HomeStructuredData />
       <LandingAnalytics />
       <main id="main" className="relative flex-1">
         {/* Clean marine ground: the only decorative light is the soft bloom
@@ -730,8 +734,8 @@ export default function Home() {
               </Reveal>
               <Reveal delay={100}>
                 <p className="text-body-lg mt-6 text-muted">
-                  Watch one familiar moment turn into a fresh research project
-                 , the same way it does every time.
+                  Watch one familiar moment turn into a fresh research project,
+                  the same way it does every time.
                 </p>
               </Reveal>
             </div>
@@ -1374,8 +1378,9 @@ export default function Home() {
             </Reveal>
             <Reveal delay={60}>
               <p>
-                It helps make one operating assumption visible enough to examine
-               , and one bounded evidence opportunity easier to identify.
+                It helps make one operating assumption visible enough to
+                examine, and one bounded evidence opportunity easier to
+                identify.
               </p>
             </Reveal>
           </div>

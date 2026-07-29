@@ -45,7 +45,26 @@ export const metadata: Metadata = {
   description:
     "Your organization may already have the answers. Why does your team still have to hunt for them? Get your free, personalized Healthcare Operations Belief Score. No credit card. No patient-specific information. Not an audit.",
   alternates: {
+    // NOTE: inherited by every child route that does not set its own.
+    // Sub-pages must go through `pageMetadata()` (lib/seo.ts) so they override
+    // this with their own path, otherwise they self-canonicalise to "/".
     canonical: "/",
+  },
+  // Indexing is already the default, but stating the preview limits explicitly
+  // is what unlocks the richer SERP treatment: `max-image-preview:large` lets
+  // Google show the full-size OG card next to the result instead of a thumbnail
+  // or nothing, and `max-snippet:-1` removes the snippet length cap. Both raise
+  // click-through rate without changing what is indexed.
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   openGraph: {
     title: "Free Healthcare Operations Belief Score · AI Merge",

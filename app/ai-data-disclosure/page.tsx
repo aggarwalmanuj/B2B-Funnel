@@ -2,17 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { BreadcrumbStructuredData } from "@/components/structured-data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "AI and Data Disclosure",
   description:
     "How artificial intelligence is used in the ADHD Belief Score, what information it processes, and the limits of what it can tell you.",
-};
+  path: "/ai-data-disclosure",
+});
 
 export default function AiDataDisclosurePage() {
   return (
     <>
       <SiteHeader />
+      <BreadcrumbStructuredData name="AI and Data Disclosure" path="/ai-data-disclosure" />
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-5 py-16 sm:px-8">
         <h1 className="text-headline">AI and Data Disclosure</h1>
         <p className="mt-2 text-sm text-faint">Last updated: July 14, 2026</p>
