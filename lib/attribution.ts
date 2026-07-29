@@ -24,6 +24,22 @@ export type LeadAttribution = FirstTouch & {
   posthogDistinctId?: string;
 };
 
+/** Campaign-grade signal: a real ad/campaign marker, not just a referrer
+ *  or a landing-page URL. Only these make a first-touch record final. */
+function hasCampaignSignal(t: FirstTouch): boolean {
+  return Boolean(
+    t.utmSource ||
+      t.utmMedium ||
+      t.utmCampaign ||
+      t.utmTerm ||
+      t.utmContent ||
+      t.fbclid ||
+      t.gclid ||
+      t.ttclid ||
+      t.msclkid
+  );
+}
+
 /**
  * Store the acquiring channel exactly once. The lead usually converts minutes
  * after landing, when the UTM query string is long gone, a return visit must
@@ -32,7 +48,23 @@ export type LeadAttribution = FirstTouch & {
 export function captureFirstTouchAttribution(): void {
   if (typeof window === "undefined") return;
   try {
-    if (window.localStorage.getItem(STORAGE_KEY)) return;
+    // First touch wins - with one deliberate exception. A stored record
+    // that carries NO campaign data (a direct/organic visit, which still
+    // writes landingPage/referrer) used to block every later ad click from
+    // ever being recorded, because buildScorecardUrl reads only from
+    // storage and never from the live URL. That silently unattributed the
+    // paid click that actually drove the conversion. So: a record without
+    // campaign data is upgradeable; a record WITH campaign data is final.
+    const existingRaw = window.localStorage.getItem(STORAGE_KEY);
+    if (existingRaw) {
+      let existing: FirstTouch | null = null;
+      try {
+        existing = JSON.parse(existingRaw) as FirstTouch;
+      } catch {
+        existing = null;
+      }
+      if (existing && hasCampaignSignal(existing)) return;
+    }
     const params = new URLSearchParams(window.location.search);
     const get = (k: string) => params.get(k)?.slice(0, 500) || undefined;
     const touch: FirstTouch = {
@@ -48,6 +80,9 @@ export function captureFirstTouchAttribution(): void {
       ttclid: get("ttclid"),
       msclkid: get("msclkid"),
     };
+    // Don't let one no-campaign record replace another (keeps the first
+    // referrer/landing page), but always allow a campaign upgrade.
+    if (existingRaw && !hasCampaignSignal(touch)) return;
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(touch));
   } catch {
     // localStorage unavailable (private mode, etc.), never break the page.
