@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { BreadcrumbStructuredData } from "@/components/structured-data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
   description: "The terms that govern your use of the AIMERGE website.",
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
     <>
       <SiteHeader />
+      <BreadcrumbStructuredData name="Terms of Service" path="/terms" />
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-5 py-16 sm:px-8">
         <h1 className="text-headline">Terms of Service</h1>
         <p className="mt-2 text-sm text-faint">Last updated: June 11, 2026</p>

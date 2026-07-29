@@ -19,6 +19,10 @@ export function SiteFooter() {
           alt="AI Merge"
           width={1274}
           height={179}
+          // Renders h-4 (16px) tall at a 1274/179 ratio, so ~114px wide. Same
+          // reasoning as the header logo: without `sizes` the browser can pick
+          // a 1920w candidate for a 114px slot.
+          sizes="114px"
           className="brand-logo h-4 w-auto"
         />
         <p className="text-title">

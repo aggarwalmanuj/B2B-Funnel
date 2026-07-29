@@ -36,6 +36,13 @@ export function SiteHeader() {
             width={1274}
             height={179}
             priority
+            // Without `sizes`, Next falls back to a 1x/2x srcset built from the
+            // intrinsic 1274px width, so `priority` emitted a preload for the
+            // 1920w AND 3840w variants of a logo that renders ~114px wide. That
+            // preload competes for bandwidth with the real LCP element (the
+            // hero) at the worst possible moment. The logo is h-4 (16px) tall,
+            // h-5 (20px) from `sm`, at a 1274/179 ratio: ~114px and ~142px wide.
+            sizes="(min-width: 640px) 142px, 114px"
             className="brand-logo h-4 w-auto sm:h-5"
           />
         </Link>

@@ -22,7 +22,11 @@ const FOUNDER_SAME_AS: string[] = [
   "https://manuj.ca",
 ];
 
-const graph = {
+// ---------------------------------------------------------------------------
+// Site-wide graph: entity nodes that are true on EVERY route.
+// Rendered from app/layout.tsx.
+// ---------------------------------------------------------------------------
+const siteGraph = {
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -66,6 +70,24 @@ const graph = {
       publisher: { "@id": `${SITE}/#organization` },
       inLanguage: "en",
     },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// Homepage-only graph: nodes that describe content which exists ONLY on "/".
+//
+// These used to live in the site-wide graph rendered by app/layout.tsx, which
+// meant /privacy, /terms, /accessibility, /medical-disclaimer and
+// /ai-data-disclosure all shipped FAQPage and VideoObject markup for an
+// accordion and a video none of them contain. Google's structured-data
+// policy treats markup that is not represented on the page as spam, and it
+// applies manual actions per-site, so five bad pages put the homepage's own
+// (valid) markup at risk. Scoped to the homepage, every node here is backed
+// by visible on-page content.
+// ---------------------------------------------------------------------------
+const homeGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
     {
       // Mirrors the visible "Essential Questions" accordion 1:1, Google
       // penalizes FAQ markup that diverges from on-page content.
@@ -169,12 +191,49 @@ const graph = {
   ],
 };
 
-export function StructuredData() {
+// JSON.stringify output is safe to inject; there is no user input here.
+function JsonLd({ data }: { data: object }) {
   return (
     <script
       type="application/ld+json"
-      // JSON.stringify output is safe to inject; there is no user input here.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
+/** Entity graph true on every route. Rendered from app/layout.tsx. */
+export function StructuredData() {
+  return <JsonLd data={siteGraph} />;
+}
+
+/** FAQ + video nodes backed by visible homepage content. Homepage only. */
+export function HomeStructuredData() {
+  return <JsonLd data={homeGraph} />;
+}
+
+/**
+ * BreadcrumbList for the legal / support routes. The site is one level deep, so
+ * this is a two-item trail (Home → page). It gives Google an explicit
+ * parent-child relationship instead of leaving it to infer one from the footer
+ * nav, and lets the SERP render the site hierarchy rather than a raw URL.
+ */
+export function BreadcrumbStructuredData({
+  name,
+  path,
+}: {
+  name: string;
+  path: string;
+}) {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+          { "@type": "ListItem", position: 2, name, item: `${SITE}${path}` },
+        ],
+      }}
     />
   );
 }
