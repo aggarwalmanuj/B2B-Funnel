@@ -55,21 +55,15 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: "AI Merge",
-    images: [
-      {
-        url: "/video/vsl-b2b-poster.jpg",
-        width: 1280,
-        height: 720,
-        alt: "The free Healthcare Operations Belief Score from AI Merge",
-      },
-    ],
+    // og:image is auto-injected from app/opengraph-image.tsx (generated card).
+    // No static `images` here so the generated card is not overridden.
   },
   twitter: {
     card: "summary_large_image",
     title: "Free Healthcare Operations Belief Score · AI Merge",
     description:
       "See the operating assumption your organization keeps acting as though true, built from one business moment you describe. Free, personalized. Not an audit.",
-    images: ["/video/vsl-b2b-poster.jpg"],
+    // twitter:image is auto-injected from app/twitter-image.tsx.
   },
 };
 

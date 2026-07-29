@@ -47,6 +47,8 @@ const csp = [
   "connect-src 'self' https://*.posthog.com https://*.i.posthog.com https://connect.facebook.net https://www.facebook.com https://*.facebook.com https://calendly.com https://*.calendly.com https://va.vercel-scripts.com https://vitals.vercel-insights.com",
   // The embedded Calendly booking widget renders in an iframe.
   "frame-src 'self' https://calendly.com https://*.calendly.com",
+  // PostHog session recording spawns a blob-URL web worker.
+  "worker-src 'self' blob:",
   "media-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
