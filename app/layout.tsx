@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { ApplyModal } from "@/components/apply-modal";
 import { CookieConsent } from "@/components/cookie-consent";
 import { FacebookPixel } from "@/components/facebook-pixel";
 import { StructuredData } from "@/components/structured-data";
@@ -91,7 +90,6 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
-        <ApplyModal />
         {/* Consent-gated: the pixel script is injected only after Accept.
             The old <noscript> pixel fallback is gone on purpose: it cannot
             be consent-gated, which GDPR requires. */}
