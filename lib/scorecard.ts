@@ -9,6 +9,11 @@ import { getStoredFirstTouch } from "./attribution";
  *  doorway). TODO(launch): point at the live B2B Healthcare Operations score URL
  *  once it exists. */
 export const SCORECARD_BASE_URL =
+  // Overridable so LOCAL testing of this page hands off to a LOCAL funnel.
+  // Without this the CTA always pointed at production, so every dev click
+  // created a real lead row in the live database. Unset in production, where
+  // the default below is correct.
+  process.env.NEXT_PUBLIC_SCORECARD_BASE_URL ??
   "https://www.aimerge.live/challenge/audience";
 
 /** Short slug identifying THIS landing page / funnel. */
