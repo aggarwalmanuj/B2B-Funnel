@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { BreadcrumbStructuredData } from "@/components/structured-data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Accessibility",
   description:
     "Our commitment to an accessible experience: WCAG 2.2 AA target, measures taken, known limitations, and how to reach us.",
-};
+  path: "/accessibility",
+});
 
 export default function AccessibilityPage() {
   return (
     <>
       <SiteHeader />
+      <BreadcrumbStructuredData name="Accessibility" path="/accessibility" />
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-5 py-16 sm:px-8">
         <h1 className="text-headline">Accessibility Statement</h1>
         <p className="mt-2 text-sm text-faint">Last updated: July 14, 2026</p>
