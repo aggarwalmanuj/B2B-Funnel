@@ -1,80 +1,145 @@
 import type { Metadata } from "next";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
-import { BreadcrumbStructuredData } from "@/components/structured-data";
-import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
+import { ContentPage } from "@/components/content-page";
+import { pageMetadata, relatedLinks } from "@/lib/seo";
+import { CONTACT_EMAIL, PUBLISHER } from "@/lib/site";
+
+// The previous version governed a waitlist, curated cohorts, and paid Calendly
+// "clarity calls" — none of which exist on this site — and disclaimed ADHD
+// diagnosis on a B2B operations property. Rewritten to govern what this funnel
+// actually offers: a free score and an optional paid Blueprint afterwards.
 
 export const metadata: Metadata = pageMetadata({
-  title: "Terms of Service",
-  description: "The terms that govern your use of the AIMERGE website.",
-  path: "/terms",
+  title: "Terms of Use",
+  description:
+    "The terms governing use of this site and the free Healthcare Operations Belief Score, including scope, acceptable use, intellectual property, and liability.",
+  route: "terms",
 });
 
 export default function TermsPage() {
   return (
-    <>
-      <SiteHeader />
-      <BreadcrumbStructuredData name="Terms of Service" path="/terms" />
-      <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-5 py-16 sm:px-8">
-        <h1 className="text-headline">Terms of Service</h1>
-        <p className="mt-2 text-sm text-faint">Last updated: June 11, 2026</p>
+    <ContentPage
+      route="terms"
+      title="Terms of Use"
+      description="The terms governing your use of this site and the free Healthcare Operations Belief Score."
+      summary={
+        <p>
+          Using this site means you accept these terms. The Healthcare
+          Operations Belief Score is{" "}
+          <strong className="font-medium text-fg">
+            free and creates no obligation
+          </strong>{" "}
+          on either side. It is an educational tool, not professional advice,
+          and your organization remains responsible for its own decisions.
+        </p>
+      }
+      related={relatedLinks("privacy", "operationsDisclaimer", "aiDataDisclosure", "faq")}
+    >
+      <section>
+        <h2 className="text-title">What does the free score include?</h2>
+        <p className="mt-3">
+          The Healthcare Operations Belief Score is free and requires no credit
+          card. You receive the complete Belief Profile before any paid offer
+          is presented. Afterwards you may be offered an optional paid
+          Healthcare Operations Belief Action Blueprint. That next step is
+          entirely optional, and declining it does not limit the free result
+          you already received.
+        </p>
+      </section>
 
-        <div className="mt-10 space-y-8 leading-relaxed text-muted [&_h2]:text-fg">
-          <section>
-            <h2 className="text-title">The waitlist</h2>
-            <p className="mt-3">
-              Joining the waitlist is free and creates no obligation on either
-              side. A spot on the waitlist is not a guarantee of admission to
-              the program; cohorts are curated and seats are limited.
-            </p>
-          </section>
-          <section>
-            <h2 className="text-title">Paid clarity calls</h2>
-            <p className="mt-3">
-              Clarity calls are scheduled and paid through Calendly and its
-              payment partners under their own terms. If you need to reschedule,
-              use the link in your confirmation email at least 24 hours before
-              the call.
-            </p>
-          </section>
-          <section>
-            <h2 className="text-title">No professional advice</h2>
-            <p className="mt-3">
-              AIMERGE provides educational and reflective tools. Nothing on
-              this site is medical, legal, or financial advice, and nothing here
-              diagnoses or treats ADHD or any other condition. Talk to a
-              qualified professional for that.
-            </p>
-          </section>
-          <section>
-            <h2 className="text-title">Acceptable use</h2>
-            <p className="mt-3">
-              Don&apos;t abuse the site: no scraping, no automated submissions,
-              no attempts to access other people&apos;s data. We may remove
-              entries that look fraudulent.
-            </p>
-          </section>
-          <section>
-            <h2 className="text-title">Liability</h2>
-            <p className="mt-3">
-              The site is provided as-is. To the maximum extent permitted by
-              law, our total liability for any claim related to the site is
-              limited to the amount you paid us in the preceding 12 months.
-            </p>
-          </section>
-          <section>
-            <h2 className="text-title">Contact</h2>
-            <p className="mt-3">
-              Questions? Email{" "}
-              <a className="font-medium text-fg underline underline-offset-4" href="mailto:hello@aimerge.ai">
-                hello@aimerge.ai
-              </a>
-              .
-            </p>
-          </section>
-        </div>
-      </main>
-      <SiteFooter />
-    </>
+      <section>
+        <h2 className="text-title">Is anything here professional advice?</h2>
+        <p className="mt-3">
+          <strong className="font-medium text-fg">No.</strong> {PUBLISHER} and
+          AI Merge provide educational and reflective tools. Nothing on this
+          site or in a Belief Profile is medical, clinical, legal, financial,
+          accounting, security, or compliance advice, and nothing here
+          certifies compliance with any regulation. See the{" "}
+          <Link
+            href="/medical-disclaimer"
+            className="font-medium text-fg underline underline-offset-4"
+          >
+            Healthcare Operations Disclaimer
+          </Link>{" "}
+          for the full scope limits. Engage qualified professionals for those
+          judgments.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-title">
+          What are you responsible for when using the score?
+        </h2>
+        <p className="mt-3">
+          You are responsible for the information you submit and for having the
+          authority to describe the operating situation you describe. Do not
+          submit protected health information, patient records, credentials,
+          restricted financial records, or confidential employee information. A
+          Belief Profile is a hypothesis; deciding what to do about it, and
+          obtaining the internal approvals to do it, remains your
+          organization&rsquo;s responsibility.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-title">What counts as acceptable use?</h2>
+        <p className="mt-3">
+          Use the site for its intended purpose. Do not scrape it, submit
+          automated or fraudulent entries, attempt to access other
+          people&rsquo;s data, interfere with its operation, or resell or
+          republish the score or its output as your own product. We may remove
+          entries that appear fraudulent and may withdraw access for misuse.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-title">Who owns the methodology and the content?</h2>
+        <p className="mt-3">
+          AI Merge, the Business Belief Map, the Healthcare Operations Belief
+          Score, and the content of this site are proprietary intellectual
+          property created by Manuj Aggarwal and {PUBLISHER}, and are protected
+          by copyright and other applicable rights. The Belief Profile you
+          receive is yours to use inside your organization. The underlying
+          methodology, wording, and structure are not licensed for
+          redistribution or commercial reuse.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-title">
+          What are the limits of liability and availability?
+        </h2>
+        <p className="mt-3">
+          The site and the free score are provided as-is and as-available,
+          without warranties of any kind, and may change or be withdrawn at any
+          time. To the maximum extent permitted by law, our total liability for
+          any claim related to the site or the free score is limited to the
+          amount you paid us in the preceding twelve months. Nothing in these
+          terms excludes liability that cannot lawfully be excluded.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-title">Which law applies?</h2>
+        <p className="mt-3">
+          These terms are governed by the laws of British Columbia, Canada,
+          where {PUBLISHER} operates, without regard to conflict-of-law rules.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-title">How do you contact us?</h2>
+        <p className="mt-3">
+          Questions about these terms? Email{" "}
+          <a
+            className="font-medium text-fg underline underline-offset-4"
+            href={`mailto:${CONTACT_EMAIL}`}
+          >
+            {CONTACT_EMAIL}
+          </a>
+          .
+        </p>
+      </section>
+    </ContentPage>
   );
 }

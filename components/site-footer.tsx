@@ -1,14 +1,32 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CONTACT_EMAIL, PUBLISHER, ROUTES } from "@/lib/site";
 
 // Block 14: footer and legal.
-const LEGAL = [
-  { href: "/privacy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms of Use" },
-  { href: "/ai-data-disclosure", label: "AI and Data Disclosure" },
-  { href: "/medical-disclaimer", label: "Healthcare Operations Disclaimer" },
-  { href: "/accessibility", label: "Accessibility" },
+//
+// Split into two navs. The doorway page deliberately has no header menu, so the
+// footer is the only place a crawler can discover anything beyond "/". Keeping
+// the two answer-engine pages in their own group, above the legal set, gives
+// them a distinct link context ("Learn") rather than burying them among five
+// legal links where both readers and link-graph analysis discount them.
+const LEARN = [
+  { href: ROUTES.faq.path, label: "FAQ" },
+  { href: ROUTES.glossary.path, label: "Glossary" },
 ];
+
+const LEGAL = [
+  { href: ROUTES.privacy.path, label: "Privacy Policy" },
+  { href: ROUTES.terms.path, label: "Terms of Use" },
+  { href: ROUTES.aiDataDisclosure.path, label: "AI and Data Disclosure" },
+  {
+    href: ROUTES.operationsDisclaimer.path,
+    label: "Healthcare Operations Disclaimer",
+  },
+  { href: ROUTES.accessibility.path, label: "Accessibility" },
+];
+
+const linkClass =
+  "inline-block py-1 text-muted transition-colors hover:text-fg";
 
 export function SiteFooter() {
   return (
@@ -30,20 +48,27 @@ export function SiteFooter() {
           <span className="text-emphasis">Build the evidence.</span>
         </p>
 
-        <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
-          {LEGAL.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="inline-block py-1 text-muted transition-colors hover:text-fg"
-            >
+        <nav
+          aria-label="Learn more"
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm"
+        >
+          {LEARN.map((item) => (
+            <Link key={item.href} href={item.href} className={`${linkClass} font-medium`}>
               {item.label}
             </Link>
           ))}
-          <a
-            href="mailto:feedback@tetranoodle.com"
-            className="inline-block py-1 text-muted transition-colors hover:text-fg"
-          >
+        </nav>
+
+        <nav
+          aria-label="Legal"
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm"
+        >
+          {LEGAL.map((item) => (
+            <Link key={item.href} href={item.href} className={linkClass}>
+              {item.label}
+            </Link>
+          ))}
+          <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
             Contact
           </a>
         </nav>
@@ -52,13 +77,11 @@ export function SiteFooter() {
       <div className="border-t border-line">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-2 px-5 py-6 text-center sm:px-8">
           <p className="text-sm text-faint">
-            © {new Date().getFullYear()} TetraNoodle Technologies. All rights
-            reserved.
+            © {new Date().getFullYear()} {PUBLISHER}. All rights reserved.
           </p>
           <p className="max-w-2xl text-xs leading-relaxed text-faint">
             AI Merge is proprietary intellectual property created by Manuj
-            Aggarwal and published in the{" "}
-            <em>Mensa Research Journal</em>.
+            Aggarwal and published in the <em>Mensa Research Journal</em>.
           </p>
         </div>
       </div>
