@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { CookieConsent } from "@/components/cookie-consent";
 import { FacebookPixel } from "@/components/facebook-pixel";
 import { StructuredData } from "@/components/structured-data";
-import { SITE_URL } from "@/lib/site";
+import { BRAND, PUBLISHER, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Inter: all UI, body, buttons, eyebrows, labels.
@@ -16,12 +16,20 @@ const inter = Inter({
 });
 
 // Fraunces: editorial display headlines (400) + italic emphasis (300 italic).
-// Loaded as a variable font with optical sizing + the SOFT axis.
+// Loaded as a variable font with the optical-sizing axis.
+//
+// `SOFT` was in this axes list but nothing ever set it: no rule in globals.css
+// or any component declares `font-variation-settings`, so every byte of that
+// axis was downloaded and never rendered. `opsz` stays because .text-display
+// and .text-headline both set `font-optical-sizing: auto`. Each extra axis
+// enlarges the variable font file, and a display font sits on the critical
+// path for the hero headline, so this is straight LCP savings for no visual
+// change. Re-add an axis here only alongside the rule that uses it.
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
   style: ["normal", "italic"],
-  axes: ["opsz", "SOFT"],
+  axes: ["opsz"],
   display: "swap",
 });
 
@@ -42,8 +50,20 @@ export const metadata: Metadata = {
     default: "Free Healthcare Operations Belief Score · AI Merge",
     template: "%s · AI Merge",
   },
+  // Held near ~160 characters so Google can use it verbatim instead of
+  // rewriting a truncated one. The previous description ran to 220 and was cut
+  // mid-sentence, which is exactly when Google substitutes its own snippet.
+  // Leads with the offer and the two objections that decide the click.
   description:
-    "Your organization may already have the answers. Why does your team still have to hunt for them? Get your free, personalized Healthcare Operations Belief Score. No credit card. No patient-specific information. Not an audit.",
+    "Free, personalized Healthcare Operations Belief Score: see the operating assumption your organization repeatedly acts as though true. No credit card. Not an audit.",
+  applicationName: BRAND,
+  // Authorship and publisher are the machine-readable half of E-E-A-T. The
+  // JSON-LD Person/Organization graph asserts the same two entities, so the
+  // meta tags and the structured data corroborate rather than merely coexist.
+  authors: [{ name: "Manuj Aggarwal", url: "https://manujaggarwal.com" }],
+  creator: "Manuj Aggarwal",
+  publisher: PUBLISHER,
+  category: "Healthcare operations",
   alternates: {
     // NOTE: inherited by every child route that does not set its own.
     // Sub-pages must go through `pageMetadata()` (lib/seo.ts) so they override

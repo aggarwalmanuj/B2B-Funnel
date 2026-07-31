@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import ReactDOM from "react-dom";
 import { FaqItem } from "@/components/faq-item";
 import { LandingAnalytics } from "@/components/landing-analytics";
 import { MobileStickyCta } from "@/components/mobile-sticky-cta";
@@ -7,10 +9,18 @@ import { ScorecardCta } from "@/components/scorecard-cta";
 import { SectionViewTracker } from "@/components/section-view-tracker";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { HomeStructuredData } from "@/components/structured-data";
+import {
+  PageStructuredData,
+  howToNode,
+  publicationNode,
+  videoNode,
+} from "@/components/structured-data";
 import { TestimonialReel } from "@/components/testimonial-reel";
 import { VslPlayer } from "@/components/vsl-player";
 import type { CtaLocation } from "@/lib/analytics";
+import { ESSENTIAL_FAQS, toFaqEntries } from "@/lib/faq";
+import { LINKS } from "@/lib/seo";
+import { ROUTES } from "@/lib/site";
 
 /* ==========================================================================
    AI Merge, Healthcare Operations Belief Score doorway page.
@@ -51,6 +61,27 @@ const HERO_CRED_CHIPS = [
   "Four patents held by the creator",
   "Published in the Mensa Research Journal",
   "Founder & CIO, TetraNoodle Technologies",
+];
+
+/* The at-a-glance facts under the definition block.
+   Answer engines and skim-readers want the same four things before anything
+   else: what it costs, how big a commitment it is, what comes back, and what
+   it explicitly is not. Rendered as a <dl> so each label/value pair is a real
+   term/definition association rather than two visually adjacent strings. */
+const AT_A_GLANCE = [
+  { label: "Cost", value: "Free. No credit card required." },
+  {
+    label: "Scope",
+    value: "One repeated business moment, not the whole organization.",
+  },
+  {
+    label: "You receive",
+    value: "A seven-field Healthcare Operations Belief Profile.",
+  },
+  {
+    label: "What it is not",
+    value: "Not an audit, certification, or clinical advice.",
+  },
 ];
 
 /* Block 02: the fields a Belief Profile may show, stated as a spec, so the
@@ -384,6 +415,50 @@ const OPERATING_EXAMPLES = [
   },
 ];
 
+/* Block 11: the comparison, as data.
+   This was one run-on paragraph naming seven categories and what each does.
+   Every claim is unchanged; only the shape is. A table is the format search
+   engines lift for table snippets, the format answer engines quote most
+   reliably when a reader asks "how is X different from Y", and the format a
+   skimming buyer actually reads. The final row is the differentiator, and is
+   styled as such. */
+const COMPARISON = [
+  {
+    approach: "Business-intelligence platform",
+    answers: "What happened, from the data your systems already capture.",
+  },
+  {
+    approach: "Workflow system",
+    answers: "Where a task currently sits, and what moves it next.",
+  },
+  {
+    approach: "EHR (electronic health record)",
+    answers: "What is recorded about clinical and administrative care.",
+  },
+  {
+    approach: "CRM (customer relationship management)",
+    answers: "What has happened across an account or referral relationship.",
+  },
+  {
+    approach: "Security assessment",
+    answers: "Where technical and organizational risk sits.",
+  },
+  {
+    approach: "Compliance review",
+    answers: "Which legal and regulatory obligations apply.",
+  },
+  {
+    approach: "Operational consultant",
+    answers: "How an existing process could be redesigned.",
+  },
+];
+
+const COMPARISON_DIFFERENTIATOR = {
+  approach: "Healthcare Operations Belief Score",
+  answers:
+    "What the organization repeatedly acts as though true when the same operating moment appears.",
+};
+
 /* Block 12: the four process steps. */
 const HOW_STEPS = [
   {
@@ -473,12 +548,42 @@ function CtaBlock({
 }
 
 export default function Home() {
+  // LCP preload. The hero video's poster frame is the largest element in the
+  // initial viewport on desktop, but a `poster` attribute is only discovered
+  // once the <video> is parsed, and browsers fetch posters at low priority, so
+  // it consistently lost the race to assets that matter less.
+  //
+  // ReactDOM.preload rather than a literal <link rel="preload">: React hoists a
+  // rendered <link> into <head> but ALSO emits its own resource hint for it, so
+  // the literal element shipped the same preload twice. This emits exactly one.
+  //
+  // It is NOT `priority` on a next/image, because the poster belongs to a
+  // <video> element and never passes through the next/image pipeline.
+  ReactDOM.preload("/video/vsl-b2b-poster.jpg", {
+    as: "image",
+    fetchPriority: "high",
+  });
+
   return (
     <>
       <SiteHeader />
-      {/* FAQ + video JSON-LD: homepage only, because only this page renders the
-          Essential Questions accordion and the VSL they describe. */}
-      <HomeStructuredData />
+      {/* FAQ, video, HowTo and publication JSON-LD: homepage only, because only
+          this page renders the Essential Questions accordion, the VSL, and the
+          four-step process they describe. The FAQ entities are generated from
+          the same lib/faq.ts array the accordion below renders, so the markup
+          and the visible copy cannot drift apart.
+
+          `speakable` points at the At-a-glance block: it is the passage written
+          to be read aloud verbatim by a voice assistant. */}
+      <PageStructuredData
+        name="Free Healthcare Operations Belief Score"
+        path={ROUTES.home.path}
+        description="See the operating assumption your organization repeatedly acts as though true, built from one business moment you describe. Free, personalized, and not an audit."
+        updated={ROUTES.home.updated}
+        faqs={toFaqEntries(ESSENTIAL_FAQS)}
+        speakableSelectors={["#score-definition", "#at-a-glance-facts"]}
+        extraNodes={[videoNode, howToNode, publicationNode]}
+      />
       <LandingAnalytics />
       <main id="main" className="relative flex-1">
         {/* Clean marine ground: the only decorative light is the soft bloom
@@ -543,6 +648,93 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+          </Reveal>
+        </section>
+
+        {/* ========== Definition + at-a-glance (answer-engine block) ==========
+            The hero opens with a question, which is right for conversion and
+            useless for extraction: nothing above this point states plainly what
+            the thing IS. An assistant asked "what is the Healthcare Operations
+            Belief Score" had to infer an answer from marketing copy, and a
+            featured snippet had no self-contained paragraph to lift.
+
+            This block supplies one. The <dfn> paragraph is a complete,
+            standalone definition that survives being quoted with no surrounding
+            context, and the <dl> gives the four facts every skim-reader and
+            every answer engine checks first. Both are targeted by the
+            `speakable` markup for voice results.
+
+            Rendered as a card on the base ground rather than a full-bleed band,
+            so the hero → surface → base rhythm of the existing sections is
+            unchanged.
+
+            `immediate` is load-bearing, not cosmetic. .reveal sets opacity:0 and
+            only JavaScript adds .is-visible, so without it this block ships as
+            hidden to any crawler that does not execute JS — which includes
+            GPTBot, ClaudeBot, and CCBot, i.e. precisely the readers this block
+            exists to serve. `immediate` puts .is-visible in the server-rendered
+            HTML. The block sits at the top of the page and is on screen at load
+            anyway, so no entrance animation is lost. */}
+        <section
+          aria-labelledby="score-definition-heading"
+          className="mx-auto w-full max-w-4xl px-5 pb-20 sm:px-8 sm:pb-24"
+        >
+          <Reveal immediate>
+            <div className="rounded-2xl border border-line bg-card p-7 sm:p-9">
+              <h2 id="score-definition-heading" className="text-eyebrow text-signal">
+                What the Healthcare Operations Belief Score is
+              </h2>
+              <p id="score-definition" className="text-body-lg mt-4 leading-relaxed text-fg">
+                The{" "}
+                <dfn className="font-medium not-italic">
+                  Healthcare Operations Belief Score
+                </dfn>{" "}
+                is a free, personalized reflection that names the operating
+                assumption a healthcare organization repeatedly acts as though
+                true, built from one recurring business moment you describe in
+                your own words. It is educational and strategic, not an
+                operational, financial, clinical, privacy, security,
+                compliance, or legal audit.
+              </p>
+
+              {/* gap-px over a bg-line parent draws the grid rules as gaps,
+                  so the divider is one element instead of per-cell borders
+                  that double up at the seams. */}
+              <dl
+                id="at-a-glance-facts"
+                className="mt-8 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2"
+              >
+                {AT_A_GLANCE.map((fact) => (
+                  <div key={fact.label} className="bg-card px-5 py-4">
+                    <dt className="text-eyebrow text-faint">{fact.label}</dt>
+                    <dd className="mt-1.5 text-sm leading-relaxed text-muted">
+                      {fact.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              {/* The homepage's only links to the two answer-engine pages.
+                  Without these both were reachable from the footer alone,
+                  which is the weakest internal-link position on the site. */}
+              <p className="mt-6 text-sm text-faint">
+                New to this vocabulary? Read the{" "}
+                <Link
+                  href={LINKS.glossary.href}
+                  className="font-medium text-muted underline underline-offset-4 transition-colors hover:text-fg"
+                >
+                  glossary of belief-mapping terms
+                </Link>{" "}
+                or the{" "}
+                <Link
+                  href={LINKS.faq.href}
+                  className="font-medium text-muted underline underline-offset-4 transition-colors hover:text-fg"
+                >
+                  full list of questions and answers
+                </Link>
+                .
+              </p>
+            </div>
           </Reveal>
         </section>
 
@@ -1327,62 +1519,123 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ==== Block 11 · What this is, and what it is not ==== */}
-        <section className="mx-auto w-full max-w-2xl px-5 py-20 sm:px-8 sm:py-28">
-          <Reveal>
-            <ChapterMark>Keep what works</ChapterMark>
-          </Reveal>
-          <Reveal delay={60}>
-            <h2 className="text-headline mt-5">
-              This Is Not Another Generic AI Readiness Assessment
-            </h2>
-          </Reveal>
-          <div className="text-body-lg mt-9 space-y-4 text-muted">
+        {/* ==== Block 11 · What this is, and what it is not ====
+            Widened from max-w-2xl to max-w-4xl to give the comparison table
+            room; the prose around it keeps its 2xl reading measure. */}
+        <section className="mx-auto w-full max-w-4xl px-5 py-20 sm:px-8 sm:py-28">
+          <div className="mx-auto max-w-2xl">
             <Reveal>
-              <p>
-                A business-intelligence platform may report what happened. A
-                workflow system may move tasks. An EHR may hold clinical and
-                administrative information. A CRM may support account and
-                referral activity. A security assessment may examine risk. A
-                compliance review may examine legal obligations. An operational
-                consultant may redesign a process.
-              </p>
+              <ChapterMark>Keep what works</ChapterMark>
             </Reveal>
-            <Reveal delay={40}>
-              <p className="text-fg">Keep what works.</p>
+            <Reveal delay={60}>
+              <h2 className="text-headline mt-5">
+                This Is Not Another Generic AI Readiness Assessment
+              </h2>
             </Reveal>
             <Reveal delay={80}>
-              <p>
-                The Healthcare Operations Belief Score examines a different
-                layer:
+              <p className="text-body-lg mt-9 text-muted">
+                Each of these answers a real question, and the score replaces
+                none of them.
               </p>
             </Reveal>
           </div>
-          <Reveal delay={120}>
-            <p className="text-headline mt-9">
-              <span className="text-emphasis">
-                What does the organization repeatedly act as though true when the
-                same operating moment appears?
-              </span>
-            </p>
+
+          {/* Horizontal scroll is confined to this wrapper so the page body
+              never scrolls sideways on a phone. */}
+          <Reveal delay={100}>
+            <div className="mt-8 overflow-x-auto rounded-2xl border border-line">
+              <table className="w-full min-w-125 border-collapse text-left">
+                <caption className="sr-only">
+                  What each approach answers, compared with the Healthcare
+                  Operations Belief Score
+                </caption>
+                <thead>
+                  <tr className="bg-surface-2">
+                    <th
+                      scope="col"
+                      className="text-eyebrow border-b border-line px-5 py-3.5 text-faint"
+                    >
+                      Approach
+                    </th>
+                    <th
+                      scope="col"
+                      className="text-eyebrow border-b border-line px-5 py-3.5 text-faint"
+                    >
+                      What it answers
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPARISON.map((row) => (
+                    <tr key={row.approach} className="bg-card">
+                      {/* scope="row" so a screen reader announces the approach
+                          name before each cell in the row. */}
+                      <th
+                        scope="row"
+                        className="border-b border-line px-5 py-4 align-top font-medium text-fg"
+                      >
+                        {row.approach}
+                      </th>
+                      <td className="border-b border-line px-5 py-4 align-top text-sm leading-relaxed text-muted">
+                        {row.answers}
+                      </td>
+                    </tr>
+                  ))}
+                  <tr className="bg-surface-2">
+                    <th
+                      scope="row"
+                      className="px-5 py-5 align-top font-medium text-signal"
+                    >
+                      {COMPARISON_DIFFERENTIATOR.approach}
+                    </th>
+                    <td className="px-5 py-5 align-top leading-relaxed text-fg">
+                      {COMPARISON_DIFFERENTIATOR.answers}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </Reveal>
-          <div className="text-body-lg mt-9 space-y-4 text-muted">
-            <Reveal>
-              <p>
-                It does not certify that the organization is ready for AI. It
-                does not diagnose the culture. It does not replace an operational
-                audit. It does not recommend autonomous clinical decisions. It
-                does not determine HIPAA compliance. It does not assign blame to
-                staff or leadership.
+
+          {/* Prose returns to the 2xl reading measure below the table. */}
+          <div className="mx-auto max-w-2xl">
+            <div className="text-body-lg mt-10 space-y-4 text-muted">
+              <Reveal delay={40}>
+                <p className="text-fg">Keep what works.</p>
+              </Reveal>
+              <Reveal delay={80}>
+                <p>
+                  The Healthcare Operations Belief Score examines a different
+                  layer:
+                </p>
+              </Reveal>
+            </div>
+            <Reveal delay={120}>
+              <p className="text-headline mt-9">
+                <span className="text-emphasis">
+                  What does the organization repeatedly act as though true when
+                  the same operating moment appears?
+                </span>
               </p>
             </Reveal>
-            <Reveal delay={60}>
-              <p>
-                It helps make one operating assumption visible enough to
-                examine, and one bounded evidence opportunity easier to
-                identify.
-              </p>
-            </Reveal>
+            <div className="text-body-lg mt-9 space-y-4 text-muted">
+              <Reveal>
+                <p>
+                  It does not certify that the organization is ready for AI. It
+                  does not diagnose the culture. It does not replace an
+                  operational audit. It does not recommend autonomous clinical
+                  decisions. It does not determine HIPAA compliance. It does not
+                  assign blame to staff or leadership.
+                </p>
+              </Reveal>
+              <Reveal delay={60}>
+                <p>
+                  It helps make one operating assumption visible enough to
+                  examine, and one bounded evidence opportunity easier to
+                  identify.
+                </p>
+              </Reveal>
+            </div>
           </div>
         </section>
 
@@ -1440,126 +1693,28 @@ export default function Home() {
               </Reveal>
               <Reveal delay={80}>
                 <div className="mt-10">
-                  <FaqItem question="What is a “business belief”?">
-                    <p>
-                      A business belief is not a private thought held by the
-                      organization. It is a possible operating assumption the
-                      organization repeatedly acts as though true.
-                    </p>
-                    <p>
-                      It may be visible through workflow design, ownership,
-                      escalation, incentives, system configuration, repeated
-                      decisions, approval patterns, and leadership behavior. The
-                      score treats that assumption as a hypothesis, not an
-                      established fact.
-                    </p>
-                  </FaqItem>
-
-                  <FaqItem question="Does the score claim belief causes the operational problem?">
-                    <p>
-                      No. Healthcare operations conditions may result from
-                      staffing, software, data quality, regulation, privacy,
-                      security, financing, external vendors, changing demand,
-                      professional judgment, unclear ownership, or genuine
-                      capacity limitations.
-                    </p>
-                    <p>
-                      The score examines one possible assumption operating inside
-                      those realities. It does not replace a technical or
-                      operational explanation.
-                    </p>
-                  </FaqItem>
-
-                  <FaqItem question="Is this an operational, financial, security, compliance, or clinical audit?">
-                    <p>
-                      No. The Healthcare Operations Belief Score is an
-                      educational and strategic reflection tool.
-                    </p>
-                    <p>
-                      It does not certify operational performance, financial
-                      accuracy, cybersecurity, privacy, HIPAA compliance, legal
-                      compliance, clinical safety, or AI readiness. Qualified
-                      specialists should be involved where those judgments are
-                      required.
-                    </p>
-                  </FaqItem>
-
-                  <FaqItem question="Can one person accurately score the whole organization?">
-                    <p>
-                      No single respondent represents the complete organization.
-                      The result reflects the perspective and operating moment
-                      described by the person completing it.
-                    </p>
-                    <p>
-                      It may be useful as a conversation starter, an executive
-                      hypothesis, a discovery input, or an initial route toward a
-                      bounded proof. It should not be treated as a complete
-                      organizational diagnosis.
-                    </p>
-                  </FaqItem>
-
-                  <FaqItem question="Should we enter patient, employee, financial, or other sensitive information?">
-                    <p>
-                      No patient-specific information should be required. Do not
-                      enter names, dates of birth, medical-record numbers,
-                      identifiable clinical details, account credentials,
-                      restricted financial records, or confidential employee
-                      information.
-                    </p>
-                    <p>
-                      Describe the operating pattern without exposing protected
-                      information.
-                    </p>
-                    {/* TODO(launch): confirm the live form does not request or
-                        require PHI; add technical safeguards and in-product
-                        warnings. */}
-                  </FaqItem>
-
-                  <FaqItem question="Is AI deciding what is true about the organization?">
-                    <p>
-                      No. Technology helps organize the information the
-                      respondent chooses to provide. It may identify
-                      relationships across events, responses, decisions,
-                      friction, consequences, and repeated language.
-                    </p>
-                    <p>
-                      The system suggests a possible operating pattern and belief
-                      for review. People remain responsible for determining what
-                      is accurate and what action is appropriate.
-                    </p>
-                  </FaqItem>
-
-                  <FaqItem question="What if the profile feels inaccurate?">
-                    <p>
-                      Treat it as a hypothesis. Keep what fits. Correct, refine,
-                      or reject what does not.
-                    </p>
-                    <p>
-                      Where the issue matters commercially or operationally,
-                      compare the result with another stakeholder, actual
-                      workflow evidence, system data, source documents, or
-                      qualified professional review.
-                    </p>
-                  </FaqItem>
-
-                  <FaqItem question="Is the complete profile really free?">
-                    <p>
-                      Yes. You receive the complete free Healthcare Operations
-                      Belief Profile before any paid offer is presented. No
-                      credit card is required.
-                    </p>
-                    <p>
-                      Afterward, you may be offered an optional Healthcare
-                      Operations Belief Action Blueprint designed to help define
-                      the earliest intervention point, a bounded first-proof
-                      opportunity, the necessary stakeholders, governance
-                      requirements, and an initial evidence plan. The paid next
-                      step is optional.
-                    </p>
-                  </FaqItem>
+                  {/* Rendered from lib/faq.ts, which is also what generates the
+                      FAQPage JSON-LD at the top of this page. The eight answers
+                      used to be duplicated as JSX here and as strings in the
+                      structured data with nothing keeping them in sync; Google
+                      treats FAQ markup that diverges from visible content as
+                      spam, so the duplication was a live risk, not a tidiness
+                      issue. One array, two consumers, no drift.
+                      TODO(launch): confirm the live form does not request or
+                      require PHI; add technical safeguards and in-product
+                      warnings. */}
+                  {ESSENTIAL_FAQS.map((faq) => (
+                    <FaqItem key={faq.q} question={faq.q}>
+                      {faq.a.map((paragraph, i) => (
+                        <p key={i}>{paragraph}</p>
+                      ))}
+                    </FaqItem>
+                  ))}
 
                   <FaqItem question="View privacy, technology, research, and governance details">
-                    <h3 className="text-title">Privacy and Data</h3>
+                    {/* h4: the <summary> above is now an h3, so these subheads
+                        sit one level below it. */}
+                    <h4 className="text-title">Privacy and Data</h4>
                     {/* TODO(launch): verify and disclose information collected,
                         lawful/operational purpose, storage, retention, human
                         review, vendors/subprocessors, model-training policy,
@@ -1572,7 +1727,7 @@ export default function Home() {
                       jurisdiction.
                     </p>
 
-                    <h3 className="text-title">Technology</h3>
+                    <h4 className="text-title">Technology</h4>
                     <p>
                       The system uses information supplied by the respondent to
                       help organize the business moment, the current response,
@@ -1586,7 +1741,7 @@ export default function Home() {
                       implementation explicitly provides governed access.
                     </p>
 
-                    <h3 className="text-title">Research and Methodology</h3>
+                    <h4 className="text-title">Research and Methodology</h4>
                     <p>
                       The AI Merge methodology combines established concepts from
                       learning, expectations, behavioral reinforcement,
@@ -1596,7 +1751,7 @@ export default function Home() {
                       direct validation research establishes stronger claims.
                     </p>
 
-                    <h3 className="text-title">Governance</h3>
+                    <h4 className="text-title">Governance</h4>
                     <p>
                       A free score does not authorize system access, AI
                       deployment, workflow automation, data transfer, vendor

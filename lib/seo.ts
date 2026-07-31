@@ -1,4 +1,4 @@
-// Per-page SEO metadata builder.
+// Per-page SEO metadata builder + the internal-link registry.
 //
 // Why this exists: Next merges metadata SHALLOWLY down the route tree. Any
 // field a page does not set is inherited verbatim from app/layout.tsx. That
@@ -8,14 +8,13 @@
 // them for indexing. Routing every page through this helper makes the canonical
 // and og:url impossible to forget, and impossible to drift from each other.
 //
-// `path` is a root-relative path ("/privacy"). It resolves against
-// `metadataBase` (lib/site.ts), so the emitted URLs always match sitemap.xml.
+// Pages pass a `RouteKey`, not a raw path, so the canonical URL, the sitemap
+// entry, the visible "Last updated" line, and the JSON-LD `dateModified` all
+// resolve from one registry entry in lib/site.ts.
 
 import type { Metadata } from "next";
-
-/** Suffix used by the root layout's title template, repeated here because
- *  openGraph/twitter titles are set as `absolute` (see below). */
-const BRAND_SUFFIX = "AI Merge";
+import type { RelatedLink } from "@/components/content-page";
+import { BRAND, PUBLISHER, ROUTES, type RouteKey } from "@/lib/site";
 
 // Setting `openGraph` on a page REPLACES the inherited object wholesale, and
 // that includes the og:image the app/opengraph-image.tsx file convention
@@ -37,16 +36,17 @@ const TWITTER_IMAGE = { ...OG_IMAGE, url: "/twitter-image" } as const;
 export function pageMetadata({
   title,
   description,
-  path,
+  route,
 }: {
   /** Bare page title. The root layout's "%s · AI Merge" template appends the
    *  brand for <title>; og/twitter get the branded string explicitly. */
   title: string;
   description: string;
-  /** Root-relative path of this route, e.g. "/privacy". */
-  path: string;
+  /** Registry key from lib/site.ts. Supplies the canonical path. */
+  route: RouteKey;
 }): Metadata {
-  const branded = `${title} · ${BRAND_SUFFIX}`;
+  const branded = `${title} · ${BRAND}`;
+  const path = ROUTES[route].path;
 
   return {
     title,
@@ -59,7 +59,7 @@ export function pageMetadata({
       description,
       url: path,
       type: "website",
-      siteName: BRAND_SUFFIX,
+      siteName: BRAND,
       images: [OG_IMAGE],
     },
     twitter: {
@@ -70,3 +70,61 @@ export function pageMetadata({
     },
   };
 }
+
+// ---------------------------------------------------------------------------
+// Internal-link registry.
+//
+// Before this, every sub-page was an orphan-adjacent dead end reachable only
+// from the footer, and nothing on the site linked to the FAQ or the glossary at
+// all. Pages now pull two or three siblings from here, so PageRank and crawlers
+// flow between them and the two answer-engine pages are reachable from every
+// route rather than from the footer alone.
+// ---------------------------------------------------------------------------
+
+export const LINKS: Record<RouteKey, RelatedLink> = {
+  home: {
+    href: ROUTES.home.path,
+    label: "Healthcare Operations Belief Score",
+    blurb: "The free score, how it works, and what your profile contains.",
+  },
+  faq: {
+    href: ROUTES.faq.path,
+    label: "Frequently asked questions",
+    blurb: "Direct answers on scope, accuracy, privacy, cost, and AI use.",
+  },
+  glossary: {
+    href: ROUTES.glossary.path,
+    label: "Glossary",
+    blurb: "Business belief, Business Belief Map, Belief Profile, defined.",
+  },
+  privacy: {
+    href: ROUTES.privacy.path,
+    label: "Privacy Policy",
+    blurb: "What is collected, where it lives, and how to have it deleted.",
+  },
+  terms: {
+    href: ROUTES.terms.path,
+    label: "Terms of Use",
+    blurb: "The terms governing use of this site and the free score.",
+  },
+  aiDataDisclosure: {
+    href: ROUTES.aiDataDisclosure.path,
+    label: "AI and Data Disclosure",
+    blurb: "Where AI is used, what it never accesses, and its limits.",
+  },
+  operationsDisclaimer: {
+    href: ROUTES.operationsDisclaimer.path,
+    label: "Healthcare Operations Disclaimer",
+    blurb: "Educational scope: not an audit, certification, or clinical advice.",
+  },
+  accessibility: {
+    href: ROUTES.accessibility.path,
+    label: "Accessibility",
+    blurb: "Our WCAG 2.2 AA target, measures taken, and known limitations.",
+  },
+};
+
+/** Pick related links by route key, in the order given. */
+export const relatedLinks = (...keys: RouteKey[]) => keys.map((k) => LINKS[k]);
+
+export { PUBLISHER };

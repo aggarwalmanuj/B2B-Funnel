@@ -18,7 +18,13 @@ export type CtaLocation =
   | "example_profile"
   | "how_it_works"
   | "final"
-  | "mobile_sticky";
+  | "mobile_sticky"
+  // Answer-engine pages. Tracked separately so organic/AI-referred traffic
+  // that lands on /faq or /glossary can be told apart from doorway traffic in
+  // the funnel report.
+  | "faq_page"
+  | "glossary_page"
+  | "not_found";
 
 export function trackEvent(
   name: string,

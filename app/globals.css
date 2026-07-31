@@ -714,6 +714,22 @@ select {
   opacity: 1;
   transform: none;
 }
+/* No-JavaScript fallback.
+   .reveal above hides its content until an IntersectionObserver adds
+   .is-visible, which means every revealed section on the site is opacity:0
+   for a reader with no JS — and for a crawler that does not execute it. The
+   AI crawlers this site is optimised for (GPTBot, ClaudeBot, CCBot) do not
+   run JS, and an extractor that respects computed styles would treat that
+   copy as hidden. This restores it for them.
+
+   Cannot affect real users: (scripting: none) never matches in a browser that
+   runs the observer. */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
 
 /* Logo marquee */
 @keyframes marquee {

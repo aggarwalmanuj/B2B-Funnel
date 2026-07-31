@@ -50,17 +50,49 @@ export function VslPlayer() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    // Reduced-motion visitors get the poster + a plain play button. No motion,
+    // and no video bytes at all, until they ask for them.
+    //
+    // Scheduled on a microtask rather than called inline: React forbids a
+    // synchronous setState in an effect body. This is the same timing the
+    // previous implementation had, which reached setMode through a rejected
+    // promise's .catch() — also a microtask. Deferring it to the idle callback
+    // below instead would leave a reduced-motion visitor looking at the "Your
+    // video is playing" overlay for up to 1.5s while nothing played.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      queueMicrotask(() => setMode("poster"));
+      return;
+    }
     // Muted autoplay: allowed by policy almost everywhere, but Low-Power-Mode
-    // iOS and some browsers still reject. Reduced-motion visitors get the
-    // same fallback: poster + plain play button, no motion until asked.
+    // iOS and some browsers still reject it, hence the catch.
     video.muted = true;
-    const attempt = reduceMotion
-      ? Promise.reject(new Error("prefers-reduced-motion"))
-      : video.play();
-    attempt.catch(() => setMode("poster"));
+
+    // The autoplay attempt is deferred to the first idle callback rather than
+    // fired during the effect. The VSL is a large progressive MP4, and calling
+    // play() immediately starts streaming it in direct competition with the
+    // hero poster and the display font for the same connection, during the
+    // exact window LCP is measured in. Waiting for idle means the largest
+    // paint lands on an uncontended network; the preview still starts a frame
+    // or two later, well inside the time it takes to read the headline.
+    //
+    // The 1500ms timeout is the ceiling: on a busy main thread the callback
+    // is forced to run rather than being starved indefinitely.
+    let cancelled = false;
+    const start = () => {
+      if (cancelled) return;
+      video.play().catch(() => setMode("poster"));
+    };
+
+    const canIdle = typeof window.requestIdleCallback === "function";
+    const handle = canIdle
+      ? window.requestIdleCallback(start, { timeout: 1500 })
+      : window.setTimeout(start, 200);
+
+    return () => {
+      cancelled = true;
+      if (canIdle) window.cancelIdleCallback(handle as number);
+      else window.clearTimeout(handle as number);
+    };
   }, []);
 
   const startWithSound = () => {
